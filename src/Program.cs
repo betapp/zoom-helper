@@ -23,7 +23,7 @@ namespace ZoomHelper
     internal static class Program
     {
         internal static readonly Version AppVersion = typeof(Program).Assembly.GetName().Version;
-        internal const string UpdatePageUrl = "https://github.com/betapp/zoom-helper";
+        internal const string UpdatePageUrl = "https://github.com/betapp/zoom-phone-helper";
         // Share the lock with earlier V2 builds.
         internal const string InstanceMutex = @"Local\ZoomPhoneHelperV2";
 

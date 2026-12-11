@@ -12,7 +12,7 @@ namespace ZoomHelper.Tests
 {
     internal static class UpdateTests
     {
-        private const string Project = "https://github.com/betapp/zoom-helper";
+        private const string Project = Program.UpdatePageUrl;
         private const string Tag = "v2.10.10.0";
 
         internal static void Run()
