@@ -418,7 +418,7 @@ namespace ZoomHelper
 
         private void UpdateZoomControls()
         {
-            updates.ShowImportantWhenReady();
+            updates.ShowUpdateWhenReady();
             contactList.UpdatePresence(zoomMonitor.GetPresence);
             UpdateActions();
         }

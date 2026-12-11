@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -16,7 +17,7 @@ namespace ZoomHelper
         private static readonly Regex InlineMarkup = new Regex(@"\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\[([^\]]+)\]\([^)]+\)");
 
         internal static void Show(DialogHost dialogs, string title, string summary, Version version, string notes,
-            string action = null, Action confirmed = null, bool includeLicense = false)
+            Func<Action<string>, Task> installUpdate = null)
         {
             var view = Program.Load<Border>("ReleaseInfo.xaml");
             ((TextBlock)view.FindName("ReleaseTitle")).Text = title;
@@ -24,7 +25,7 @@ namespace ZoomHelper
             ((TextBlock)view.FindName("NotesHeading")).Text = Localize.Format("ReleaseNotesHeading", version);
 
             var document = FormatNotes(notes);
-            if (includeLicense)
+            if (installUpdate == null)
             {
                 using (var resource = typeof(ReleaseInfoDialog).Assembly.GetManifestResourceStream("LICENSE"))
                 using (var reader = new StreamReader(resource))
@@ -33,19 +34,33 @@ namespace ZoomHelper
             ((FlowDocumentScrollViewer)view.FindName("NotesBody")).Document = document;
             ((Border)view.FindName("NotesPanel")).Visibility = document.Blocks.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
 
-            var cancel = (Button)view.FindName("CancelRelease");
             var accept = (Button)view.FindName("AcceptRelease");
-            cancel.Visibility = confirmed == null ? Visibility.Collapsed : Visibility.Visible;
-            accept.Content = action ?? Localize.Get("Okay");
-            accept.IsDefault = confirmed == null;
-            cancel.Click += delegate { dialogs.Close(); };
-            accept.Click += delegate
+            var cancel = (Button)view.FindName("CancelRelease");
+            if (installUpdate == null)
             {
-                dialogs.Close();
-                if (confirmed != null)
-                    confirmed();
+                cancel.Visibility = Visibility.Collapsed;
+                accept.Content = Localize.Get("Okay");
+                accept.IsDefault = true;
+                accept.Click += delegate { dialogs.Close(); };
+                dialogs.Show(view, accept);
+                return;
+            }
+
+            var progress = (FrameworkElement)view.FindName("UpdateProgress");
+            var status = (TextBlock)view.FindName("UpdateProgressText");
+            accept.Content = Localize.Get("UpdateInstallRestart");
+            cancel.Click += delegate { dialogs.Close(); };
+            accept.Click += async delegate
+            {
+                if (!accept.IsEnabled)
+                    return;
+
+                accept.IsEnabled = false;
+                cancel.IsEnabled = false;
+                progress.Visibility = Visibility.Visible;
+                await installUpdate(message => status.Text = message);
             };
-            dialogs.Show(view, confirmed == null ? accept : cancel);
+            dialogs.Show(view, cancel);
         }
 
         internal static FlowDocument FormatNotes(string notes)

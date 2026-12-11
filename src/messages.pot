@@ -808,6 +808,10 @@ msgctxt "PatchUpdateHint"
 msgid "Update {0} available"
 msgstr ""
 
+msgctxt "UpdateAvailableTitle"
+msgid "Update available"
+msgstr ""
+
 msgctxt "ImportantUpdateTitle"
 msgid "Important update available"
 msgstr ""
@@ -817,7 +821,7 @@ msgid "Version {0} is available. You can install it now and restart Zoom Phone H
 msgstr ""
 
 msgctxt "UpdateInstallRestart"
-msgid "Install and restart"
+msgid "Update"
 msgstr ""
 
 msgctxt "VersionLabel"
@@ -865,7 +869,7 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr ""
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Menu\n\n- The participant list pulse is now first, followed by updates, help, and About.\n\n### Portable build\n\n- The Windows executable is now named `Zoom-Phone-Helper.exe`.\n- Update checks use the renamed GitHub repository. Download this release manually if you are using an older version.\n- About includes the full MIT license offline."
+msgid "### Updates\n\n- Open an available update to read its release notes and choose **Update** to install it.\n- The dialog shows an animated progress bar while the app downloads and verifies the update and prepares to restart."
 msgstr ""
 
 msgctxt "UpdateReleaseNotReachable"

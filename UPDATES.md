@@ -1,10 +1,10 @@
 # Portable updates
 
-Zoom Phone Helper checks the latest stable release from the configured [GitHub project](https://github.com/betapp/zoom-phone-helper) in the background on startup. **Check for updates** runs the same check manually. A change to the first or second version number opens an update dialog. Changes to the third or fourth number show a notice in the main window. Include `<!-- zoom-helper:important -->` in the release notes to show the dialog for an urgent patch.
+Zoom Phone Helper checks the latest stable release from the configured [GitHub project](https://github.com/betapp/zoom-phone-helper) in the background on startup. A change to the first or second version number opens the update dialog. Changes to the third or fourth number show a notice that opens the same dialog when selected. **Check for updates** opens the dialog whenever an update is available. Include `<!-- zoom-helper:important -->` in the release notes to open the dialog on startup for an urgent patch.
 
-When you choose to install an available update, the helper downloads the EXE, waits for any active Zoom rename, saves the window size, and closes normally. A separate process installs the update and restarts the helper. [GitHub Releases API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
+The dialog shows the available version and release notes. Choose **Update** to download and verify the EXE. An animated progress bar stays visible while the helper downloads the file and prepares to restart. The helper waits for any active Zoom rename, saves the window size, and closes normally. A separate process installs the update and restarts the helper. [GitHub Releases API](https://docs.github.com/en/rest/releases/releases#get-the-latest-release)
 
-About displays the installed version and the latest release notes. The important update dialog shows the notes for that release. Update `EmbeddedReleaseNotes` in the language catalogs before building a release so the notes remain readable offline.
+About displays the installed version and the latest release notes. Update `EmbeddedReleaseNotes` in the language catalogs before building a release so the notes remain readable offline.
 
 ## Release files and verification
 

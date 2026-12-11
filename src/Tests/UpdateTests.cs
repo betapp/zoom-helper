@@ -4,6 +4,7 @@ using System.Net;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -19,7 +20,8 @@ namespace ZoomHelper.Tests
         {
             TestRunner.Run("Updates compare numeric versions and select the official EXE", LatestRelease);
             TestRunner.Run("Updates support the renamed release EXE and older releases", ReleaseAssetNames);
-            TestRunner.Run("Startup shows patches inline and important updates in a dialog", StartupNotice);
+            TestRunner.Run("The update notice and manual check open the release notes before installing", UpdateDialogEntryPoints);
+            TestRunner.Run("The update dialog keeps its release notes visible during download", DownloadProgress);
             TestRunner.Run("Update failures distinguish TLS, verification, and local Windows errors", UpdateFailureDetails);
             TestRunner.Run("Updates reject malformed metadata and unexpected download hosts", RejectUnexpectedRelease);
             TestRunner.Run("A verified update preserves a recoverable executable and its profile", ReplaceAndRestore);
@@ -57,7 +59,7 @@ namespace ZoomHelper.Tests
             Assert.Throws<InvalidDataException>(() => Read(duplicate, installed), "Require a unique asset for the chosen name.");
         }
 
-        private static void StartupNotice()
+        private static void UpdateDialogEntryPoints()
         {
             Window window = Program.Load<Window>("Directory.xaml");
             try
@@ -74,6 +76,21 @@ namespace ZoomHelper.Tests
                 TestRunner.Wait(prompt.Check(false));
                 Assert.Equal(Visibility.Visible, notice.Visibility, "A patch shows the inline action.");
                 Assert.True(!dialogs.IsOpen, "A normal patch does not open a dialog.");
+
+                notice.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var patchDialog = (FrameworkElement)dialogContent.Content;
+                Assert.True(patchDialog != null, "The patch notice opens a confirmation dialog.");
+                Assert.Equal(Localize.Get("UpdateAvailableTitle"), ((TextBlock)patchDialog.FindName("ReleaseTitle")).Text,
+                    "The patch dialog names the available update.");
+                Assert.Equal("Update", ((Button)patchDialog.FindName("AcceptRelease")).Content,
+                    "The primary action is labeled Update.");
+                Assert.Equal(2, ((FlowDocumentScrollViewer)patchDialog.FindName("NotesBody")).Document.Blocks.Count,
+                    "The dialog shows the patch notes before the download.");
+                dialogs.Close();
+
+                TestRunner.Wait(prompt.Check(true));
+                Assert.True(dialogs.IsOpen, "Manually checking opens the patch dialog immediately.");
+                dialogs.Close();
 
                 candidate = Read(release, new Version(2, 9, 0, 0));
                 dialogs.Notify("Active dialog", "Complete the current action first.");
@@ -97,6 +114,51 @@ namespace ZoomHelper.Tests
                 Assert.True(!ReferenceEquals(picker, dialogContent.Content), "The startup picker can show an important update.");
                 dialogs.Close();
                 Assert.Equal(picker, dialogContent.Content, "Dismissing the update restores the startup picker.");
+            }
+            finally { window.Close(); }
+        }
+
+        private static void DownloadProgress()
+        {
+            Window window = Program.Load<Window>("Directory.xaml");
+            try
+            {
+                var dialogs = new DialogHost(window);
+                var dialogContent = (ContentControl)window.FindName("DialogContent");
+                var installation = new TaskCompletionSource<bool>();
+                Action<string> showStatus = null;
+                int installRequests = 0;
+                var version = new Version(2, 11, 0, 3);
+                string downloading = Localize.Format("UpdateDownloading", version);
+                ReleaseInfoDialog.Show(dialogs, Localize.Get("UpdateAvailableTitle"), "", version, "- New release",
+                    status =>
+                    {
+                        installRequests++;
+                        showStatus = status;
+                        status(downloading);
+                        return installation.Task;
+                    });
+
+                var view = (FrameworkElement)dialogContent.Content;
+                var accept = (Button)view.FindName("AcceptRelease");
+                var cancel = (Button)view.FindName("CancelRelease");
+                var progress = (FrameworkElement)view.FindName("UpdateProgress");
+                var bar = (ProgressBar)view.FindName("DownloadProgressBar");
+                var statusText = (TextBlock)view.FindName("UpdateProgressText");
+                Assert.Equal(Visibility.Collapsed, progress.Visibility, "Progress is hidden before confirmation.");
+                accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(Visibility.Visible, progress.Visibility, "Progress appears when the download starts.");
+                Assert.True(bar.IsIndeterminate && !accept.IsEnabled && !cancel.IsEnabled,
+                    "The download animates the bar and prevents duplicate actions.");
+                accept.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(1, installRequests, "A repeated click cannot start a second download.");
+                Assert.Equal(downloading, statusText.Text, "The dialog explains what the progress bar represents.");
+                Assert.Equal(view, dialogContent.Content, "The release notes remain in the same dialog.");
+
+                string restarting = Localize.Get("UpdateRestarting");
+                showStatus(restarting);
+                Assert.Equal(restarting, statusText.Text, "The progress status changes when preparing to restart.");
+                installation.SetResult(true);
             }
             finally { window.Close(); }
         }

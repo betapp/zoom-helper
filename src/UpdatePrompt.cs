@@ -21,7 +21,7 @@ namespace ZoomHelper
         private GitHubUpdate Available { get { return latest == null ? null : latest.Update; } }
         private bool checking;
         private bool interactiveCheck;
-        private bool announcing;
+        private bool showUpdatePending;
         private bool installing;
         private bool closed;
 
@@ -34,8 +34,12 @@ namespace ZoomHelper
             this.restart = restart;
             this.findRelease = findRelease ?? FindRelease;
             hint = (Button)window.FindName("PatchUpdateNotice");
-            hint.Click += async delegate { await InstallAvailable(); };
-            dialogs.Changed += delegate { window.Dispatcher.BeginInvoke(new Action(ShowImportantWhenReady)); };
+            hint.Click += delegate
+            {
+                showUpdatePending = true;
+                ShowUpdateWhenReady();
+            };
+            dialogs.Changed += delegate { window.Dispatcher.BeginInvoke(new Action(ShowUpdateWhenReady)); };
             window.Closed += delegate { closed = true; };
         }
 
@@ -56,9 +60,9 @@ namespace ZoomHelper
 
                 latest = release;
                 var update = Available;
-                announcing = update != null && update.IsImportant;
+                showUpdatePending = update != null && (update.IsImportant || interactiveCheck || showUpdatePending);
                 RefreshText();
-                ShowImportantWhenReady();
+                ShowUpdateWhenReady();
                 if (update == null && interactiveCheck && !dialogs.IsOpen)
                     Notify("UpdateCurrent", Program.AppVersion);
             }
@@ -66,6 +70,7 @@ namespace ZoomHelper
             {
                 if (!UpdateInstaller.IsUpdateError(error))
                     throw;
+
                 string detail = DescribeFailure(error);
                 if (!closed && !installing && interactiveCheck && !dialogs.IsOpen)
                     Notify("UpdateUnavailable", Localize.Get("UpdateCheckFailure"), detail, Program.UpdatePageUrl);
@@ -85,38 +90,34 @@ namespace ZoomHelper
                 hint.Content = Localize.Format("PatchUpdateHint", available.Version);
         }
 
-        internal void ShowImportantWhenReady()
-        {
-            if (closed || !announcing || installing || !dialogs.CanOfferUpdate || zoomIsRenaming())
-                return;
-
-            announcing = false;
-            ReleaseInfoDialog.Show(dialogs, Localize.Get("ImportantUpdateTitle"),
-                Localize.Format("ImportantUpdateMessage", latest.Version), latest.Version, latest.Notes,
-                Localize.Get("UpdateInstallRestart"), async delegate { await InstallAvailable(); });
-        }
-
-        private async Task InstallAvailable()
+        internal void ShowUpdateWhenReady()
         {
             var update = Available;
-            if (closed || update == null || installing || !dialogs.CanOfferUpdate)
+            if (closed || !showUpdatePending || update == null || installing || !dialogs.CanOfferUpdate || zoomIsRenaming())
+                return;
+
+            showUpdatePending = false;
+            string title = Localize.Get(update.IsImportant ? "ImportantUpdateTitle" : "UpdateAvailableTitle");
+            ReleaseInfoDialog.Show(dialogs, title,
+                Localize.Format("ImportantUpdateMessage", update.Version), update.Version, latest.Notes,
+                status => InstallAvailable(update, status));
+        }
+
+        private async Task InstallAvailable(GitHubUpdate update, Action<string> showStatus)
+        {
+            if (closed || installing)
                 return;
 
             installing = true;
-            var progress = Program.Load<Border>("Notice.xaml");
-            var message = (TextBlock)progress.FindName("NoticeText");
-            ((TextBlock)progress.FindName("NoticeTitle")).Text = Localize.Get("CheckUpdates");
-            ((Button)progress.FindName("CancelNotice")).Visibility = Visibility.Collapsed;
-            ((Button)progress.FindName("AcceptNotice")).Visibility = Visibility.Collapsed;
-            message.Text = Localize.Format("UpdateDownloading", update.Version);
             dialogs.IsBusy = true;
-            dialogs.Show(progress, null);
 
+            Exception failure = null;
             try
             {
+                showStatus(Localize.Format("UpdateDownloading", update.Version));
                 var installer = new UpdateInstaller(UpdateInstaller.RunningExecutable);
                 await Task.Run(() => installer.Stage(update));
-                message.Text = Localize.Get("UpdateRestarting");
+                showStatus(Localize.Get("UpdateRestarting"));
                 while (zoomIsRenaming())
                     await Task.Delay(150);
 
@@ -129,14 +130,19 @@ namespace ZoomHelper
             {
                 if (!UpdateInstaller.IsUpdateError(error))
                     throw;
-                dialogs.IsBusy = false;
-                dialogs.Close();
-                Notify("UpdateUnavailable", Localize.Get("UpdatePreparationFailure"), DescribeFailure(error), Program.UpdatePageUrl);
+
+                failure = error;
             }
             finally
             {
                 installing = false;
                 dialogs.IsBusy = false;
+            }
+
+            if (failure != null)
+            {
+                dialogs.Close();
+                Notify("UpdateUnavailable", Localize.Get("UpdatePreparationFailure"), DescribeFailure(failure), Program.UpdatePageUrl);
             }
         }
 
@@ -146,7 +152,7 @@ namespace ZoomHelper
             string summary = Localize.Format("VersionLabel", Program.AppVersion) + "\n\n" + Localize.Get("AboutDetails");
             ReleaseInfoDialog.Show(dialogs, Localize.Get("About"), summary,
                 hasReleaseNotes ? latest.Version : Program.AppVersion,
-                hasReleaseNotes ? latest.Notes : Localize.Get("EmbeddedReleaseNotes"), includeLicense: true);
+                hasReleaseNotes ? latest.Notes : Localize.Get("EmbeddedReleaseNotes"));
         }
 
         private void Notify(string key, params object[] values)

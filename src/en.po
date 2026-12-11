@@ -809,6 +809,10 @@ msgctxt "PatchUpdateHint"
 msgid "Update {0} available"
 msgstr "Update {0} available"
 
+msgctxt "UpdateAvailableTitle"
+msgid "Update available"
+msgstr "Update available"
+
 msgctxt "ImportantUpdateTitle"
 msgid "Important update available"
 msgstr "Important update available"
@@ -818,8 +822,8 @@ msgid "Version {0} is available. You can install it now and restart Zoom Phone H
 msgstr "Version {0} is available. You can install it now and restart Zoom Phone Helper."
 
 msgctxt "UpdateInstallRestart"
-msgid "Install and restart"
-msgstr "Install and restart"
+msgid "Update"
+msgstr "Update"
 
 msgctxt "VersionLabel"
 msgid "Version {0}"
@@ -866,8 +870,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows could not start the updater. Error {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Menu\n\n- The participant list pulse is now first, followed by updates, help, and About.\n\n### Portable build\n\n- The Windows executable is now named `Zoom-Phone-Helper.exe`.\n- Update checks use the renamed GitHub repository. Download this release manually if you are using an older version.\n- About includes the full MIT license offline."
-msgstr "### Menu\n\n- The participant list pulse is now first, followed by updates, help, and About.\n\n### Portable build\n\n- The Windows executable is now named `Zoom-Phone-Helper.exe`.\n- Update checks use the renamed GitHub repository. Download this release manually if you are using an older version.\n- About includes the full MIT license offline."
+msgid "### Updates\n\n- Open an available update to read its release notes and choose **Update** to install it.\n- The dialog shows an animated progress bar while the app downloads and verifies the update and prepares to restart."
+msgstr "### Updates\n\n- Open an available update to read its release notes and choose **Update** to install it.\n- The dialog shows an animated progress bar while the app downloads and verifies the update and prepares to restart."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."

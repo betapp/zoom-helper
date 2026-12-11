@@ -809,6 +809,10 @@ msgctxt "PatchUpdateHint"
 msgid "Update {0} available"
 msgstr "Доступне оновлення {0}"
 
+msgctxt "UpdateAvailableTitle"
+msgid "Update available"
+msgstr "Доступне оновлення"
+
 msgctxt "ImportantUpdateTitle"
 msgid "Important update available"
 msgstr "Доступне важливе оновлення"
@@ -818,8 +822,8 @@ msgid "Version {0} is available. You can install it now and restart Zoom Phone H
 msgstr "Доступна версія {0}. Її можна встановити зараз і перезапустити Zoom Phone Helper."
 
 msgctxt "UpdateInstallRestart"
-msgid "Install and restart"
-msgstr "Встановити й перезапустити"
+msgid "Update"
+msgstr "Оновити"
 
 msgctxt "VersionLabel"
 msgid "Version {0}"
@@ -866,8 +870,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows не вдалося запустити оновлення. Помилка {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Menu\n\n- The participant list pulse is now first, followed by updates, help, and About.\n\n### Portable build\n\n- The Windows executable is now named `Zoom-Phone-Helper.exe`.\n- Update checks use the renamed GitHub repository. Download this release manually if you are using an older version.\n- About includes the full MIT license offline."
-msgstr "### Меню\n\n- Пульсуюче підсвічування списку учасників тепер стоїть першим. Далі йдуть оновлення, довідка та розділ «Про програму».\n\n### Портативна збірка\n\n- Виконуваний файл Windows тепер називається `Zoom-Phone-Helper.exe`.\n- Для перевірки оновлень використовується нова назва репозиторію GitHub. Якщо ви користуєтеся старішою версією, завантажте цей випуск вручну.\n- Повний текст ліцензії MIT доступний у розділі «Про програму» без підключення до мережі."
+msgid "### Updates\n\n- Open an available update to read its release notes and choose **Update** to install it.\n- The dialog shows an animated progress bar while the app downloads and verifies the update and prepares to restart."
+msgstr "### Оновлення\n\n- Відкрийте доступне оновлення, щоб прочитати примітки до випуску, і натисніть **Оновити**, щоб його встановити.\n- У діалозі відображається анімований індикатор, поки програма завантажує та перевіряє оновлення й готується до перезапуску."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."
