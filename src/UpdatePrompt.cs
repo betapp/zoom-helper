@@ -146,7 +146,7 @@ namespace ZoomHelper
             string summary = Localize.Format("VersionLabel", Program.AppVersion) + "\n\n" + Localize.Get("AboutDetails");
             ReleaseInfoDialog.Show(dialogs, Localize.Get("About"), summary,
                 hasReleaseNotes ? latest.Version : Program.AppVersion,
-                hasReleaseNotes ? latest.Notes : Localize.Get("EmbeddedReleaseNotes"));
+                hasReleaseNotes ? latest.Notes : Localize.Get("EmbeddedReleaseNotes"), includeLicense: true);
         }
 
         private void Notify(string key, params object[] values)

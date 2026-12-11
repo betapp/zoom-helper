@@ -31,6 +31,7 @@ $resources = 'Theme.xaml','Directory.xaml','ContactDialog.xaml','ProfileDialog.x
 $resources += 'en.po','de.po','ru.po','uk.po','es.po' | ForEach-Object {
     '/resource:' + (Join-Path $PSScriptRoot $_) + ',' + $_
 }
+$resources += '/resource:' + (Join-Path $PSScriptRoot '..\LICENSE') + ',LICENSE'
 $sources = @(
     'Program.cs','Localize.cs','AppMenu.cs','DirectoryWindow.cs','ContactListView.cs'
     'Contacts.cs','ContactStore.cs','ProfileSettings.cs','AtomicFile.cs','DialogHost.cs','Editors.cs'

@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,7 +16,7 @@ namespace ZoomHelper
         private static readonly Regex InlineMarkup = new Regex(@"\x60([^\x60]+)\x60|\*\*([^*]+)\*\*|\[([^\]]+)\]\([^)]+\)");
 
         internal static void Show(DialogHost dialogs, string title, string summary, Version version, string notes,
-            string action = null, Action confirmed = null)
+            string action = null, Action confirmed = null, bool includeLicense = false)
         {
             var view = Program.Load<Border>("ReleaseInfo.xaml");
             ((TextBlock)view.FindName("ReleaseTitle")).Text = title;
@@ -23,6 +24,12 @@ namespace ZoomHelper
             ((TextBlock)view.FindName("NotesHeading")).Text = Localize.Format("ReleaseNotesHeading", version);
 
             var document = FormatNotes(notes);
+            if (includeLicense)
+            {
+                using (var resource = typeof(ReleaseInfoDialog).Assembly.GetManifestResourceStream("LICENSE"))
+                using (var reader = new StreamReader(resource))
+                    document.Blocks.Add(new Paragraph(new Run(reader.ReadToEnd())) { Margin = new Thickness(0, 12, 0, 0) });
+            }
             ((FlowDocumentScrollViewer)view.FindName("NotesBody")).Document = document;
             ((Border)view.FindName("NotesPanel")).Visibility = document.Blocks.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
 

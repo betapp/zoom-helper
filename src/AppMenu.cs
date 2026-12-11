@@ -18,10 +18,10 @@ namespace ZoomHelper
         {
             this.dialogs = dialogs;
             menu = button.ContextMenu;
+            menu.Items.Add(pulse);
+            menu.Items.Add(updates);
             menu.Items.Add(help);
             menu.Items.Add(about);
-            menu.Items.Add(updates);
-            menu.Items.Add(pulse);
 
             help.Click += delegate { ShowHelp(); };
             about.Click += delegate { showAbout(); };

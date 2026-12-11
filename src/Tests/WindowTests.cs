@@ -234,6 +234,9 @@ namespace ZoomHelper.Tests
                     main.Start(folder.Path);
                     Click((Button)Dialog(window).FindName("OpenProfile"));
                     var menu = ((Button)window.FindName("AppMenuButton")).ContextMenu;
+                    var expectedHeaders = new[] { "Pulse the participant list", "Check for updates", "Help", "About Zoom Phone Helper" };
+                    Assert.True(menu.Items.OfType<MenuItem>().Select(item => item.Header).SequenceEqual(expectedHeaders),
+                        "The menu lists pulse, updates, help, and about in order.");
                     var help = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Help"));
                     Assert.Equal("F1", help.InputGestureText, "The help menu item shows the keyboard shortcut.");
                     help.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
@@ -274,8 +277,14 @@ namespace ZoomHelper.Tests
                     Assert.True(aboutText.Contains("@mullewapp") && aboutText.Contains(Program.AppVersion.ToString()),
                         "About displays the developer handle and the installed version.");
                     Assert.True(window.Title.Contains(Program.AppVersion.ToString()), "The window title shows the installed version.");
-                    Assert.True(((FlowDocumentScrollViewer)aboutView.FindName("NotesBody")).Document.Blocks.Count > 0,
-                        "About includes the embedded release notes when offline.");
+                    var document = ((FlowDocumentScrollViewer)aboutView.FindName("NotesBody")).Document;
+                    Assert.True(document.Blocks.Count > 1, "About includes the embedded release notes when offline.");
+                    using (var license = new System.IO.StreamReader(typeof(Program).Assembly.GetManifestResourceStream("LICENSE")))
+                    {
+                        var paragraph = (System.Windows.Documents.Paragraph)document.Blocks.LastBlock;
+                        Assert.Equal(license.ReadToEnd(), ((System.Windows.Documents.Run)paragraph.Inlines.FirstInline).Text,
+                            "About shows the complete license included in the executable.");
+                    }
                     Click((Button)aboutView.FindName("AcceptRelease"));
                 }
                 finally { window.Close(); }

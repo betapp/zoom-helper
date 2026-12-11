@@ -648,8 +648,8 @@ msgid "Could not save the window size"
 msgstr "No se pudo guardar el tamaño de la ventana"
 
 msgctxt "ScreenPulseOption"
-msgid "Pulse the Zoom border"
-msgstr "Iluminar el borde de Zoom"
+msgid "Pulse the participant list"
+msgstr "Resaltar la lista de participantes con pulsos"
 
 msgctxt "SearchName"
 msgid "Search by name or number"
@@ -866,8 +866,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows no pudo iniciar el actualizador. Error {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Update check\n\n- Fixed GitHub connections from the portable Windows executable.\n- The update dialog distinguishes connection, verification, and local file errors.\n\n### Interface\n\n- The installed version appears in the window title and in About.\n- About and important update dialogs show formatted release notes."
-msgstr "### Comprobación de actualizaciones\n\n- Se ha restablecido la conexión segura con GitHub desde el ejecutable portátil de Windows.\n- El diálogo de actualizaciones distingue errores de conexión, verificación y archivos locales.\n\n### Interfaz\n\n- La versión instalada aparece en el título de la ventana y en Acerca de.\n- Acerca de y los diálogos de actualizaciones importantes muestran notas de la versión con formato."
+msgid "### Menu\n\n- The participant list pulse is now first, followed by updates, help, and About.\n\n### Portable build\n\n- The Windows executable is now named `Zoom-Phone-Helper.exe`.\n- Update checks use the renamed GitHub repository. Download this release manually if you are using an older version.\n- About includes the full MIT license offline."
+msgstr "### Menú\n\n- La opción para resaltar la lista de participantes con pulsos aparece primero, seguida de las actualizaciones, la ayuda y Acerca de.\n\n### Versión portátil\n\n- El ejecutable de Windows ahora se llama `Zoom-Phone-Helper.exe`.\n- La comprobación de actualizaciones usa el repositorio de GitHub con su nuevo nombre. Si usas una versión anterior, descarga esta versión manualmente.\n- El texto completo de la licencia MIT está disponible sin conexión en Acerca de."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."

@@ -648,8 +648,8 @@ msgid "Could not save the window size"
 msgstr "Не вдалося зберегти розмір вікна"
 
 msgctxt "ScreenPulseOption"
-msgid "Pulse the Zoom border"
-msgstr "Підсвічувати рамку Zoom"
+msgid "Pulse the participant list"
+msgstr "Пульсуюче підсвічування списку учасників"
 
 msgctxt "SearchName"
 msgid "Search by name or number"
@@ -866,8 +866,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows не вдалося запустити оновлення. Помилка {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Update check\n\n- Fixed GitHub connections from the portable Windows executable.\n- The update dialog distinguishes connection, verification, and local file errors.\n\n### Interface\n\n- The installed version appears in the window title and in About.\n- About and important update dialogs show formatted release notes."
-msgstr "### Перевірка оновлень\n\n- Відновлено захищене з’єднання портативної програми для Windows із GitHub.\n- Діалог оновлення розрізняє помилки з’єднання, перевірки й локальних файлів.\n\n### Інтерфейс\n\n- Встановлена версія відображається в заголовку вікна й у розділі «Про програму».\n- У розділі «Про програму» й у діалогах важливих оновлень відображаються форматовані примітки."
+msgid "### Menu\n\n- The participant list pulse is now first, followed by updates, help, and About.\n\n### Portable build\n\n- The Windows executable is now named `Zoom-Phone-Helper.exe`.\n- Update checks use the renamed GitHub repository. Download this release manually if you are using an older version.\n- About includes the full MIT license offline."
+msgstr "### Меню\n\n- Пульсуюче підсвічування списку учасників тепер стоїть першим. Далі йдуть оновлення, довідка та розділ «Про програму».\n\n### Портативна збірка\n\n- Виконуваний файл Windows тепер називається `Zoom-Phone-Helper.exe`.\n- Для перевірки оновлень використовується нова назва репозиторію GitHub. Якщо ви користуєтеся старішою версією, завантажте цей випуск вручну.\n- Повний текст ліцензії MIT доступний у розділі «Про програму» без підключення до мережі."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."

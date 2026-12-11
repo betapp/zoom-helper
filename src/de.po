@@ -648,8 +648,8 @@ msgid "Could not save the window size"
 msgstr "Fenstergröße konnte nicht gespeichert werden"
 
 msgctxt "ScreenPulseOption"
-msgid "Pulse the Zoom border"
-msgstr "Zoom-Rand pulsieren lassen"
+msgid "Pulse the participant list"
+msgstr "Teilnehmerliste pulsieren"
 
 msgctxt "SearchName"
 msgid "Search by name or number"
@@ -866,8 +866,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows konnte das Update-Programm nicht starten. Fehler {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Update check\n\n- Fixed GitHub connections from the portable Windows executable.\n- The update dialog distinguishes connection, verification, and local file errors.\n\n### Interface\n\n- The installed version appears in the window title and in About.\n- About and important update dialogs show formatted release notes."
-msgstr "### Update-Prüfung\n\n- Die portable Windows-EXE kann wieder eine sichere Verbindung zu GitHub aufbauen.\n- Der Update-Dialog unterscheidet Verbindungsfehler, Prüffehler und lokale Dateifehler.\n\n### Oberfläche\n\n- Die installierte Version steht im Fenstertitel und im Über-Dialog.\n- Der Über-Dialog und wichtige Update-Dialoge zeigen formatierte Versionshinweise."
+msgid "### Menu\n\n- The participant list pulse is now first, followed by updates, help, and About.\n\n### Portable build\n\n- The Windows executable is now named `Zoom-Phone-Helper.exe`.\n- Update checks use the renamed GitHub repository. Download this release manually if you are using an older version.\n- About includes the full MIT license offline."
+msgstr "### Menü\n\n- „Teilnehmerliste pulsieren“ steht jetzt an erster Stelle, gefolgt von Updates, Hilfe und Über.\n\n### Portabler Build\n\n- Die Windows-EXE heißt jetzt `Zoom-Phone-Helper.exe`.\n- Die Update-Prüfung nutzt das umbenannte GitHub-Repository. Lade dieses Release manuell herunter, wenn du eine ältere Version verwendest.\n- Unter „Über“ ist der vollständige MIT-Lizenztext offline verfügbar."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."
