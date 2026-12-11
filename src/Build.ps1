@@ -1,5 +1,5 @@
 ﻿param(
-    [string]$Output = (Join-Path $PSScriptRoot '..\build\Zoom-Helper.exe'),
+    [string]$Output = (Join-Path $PSScriptRoot '..\build\Zoom-Phone-Helper.exe'),
     [switch]$Test
 )
 

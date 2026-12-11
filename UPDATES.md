@@ -8,7 +8,7 @@ About displays the installed version and the latest release notes. The important
 
 ## Release files and verification
 
-- Publish the standalone `Zoom-Helper.exe` as the sole uploaded release asset. Use a four-part numeric tag such as `v2.10.10.0` that matches the EXE's file version.
+- Publish the standalone `Zoom-Phone-Helper.exe` as the release asset. To deliver the release via auto-update to versions that still expect `Zoom-Helper.exe`, also upload a copy of the same EXE under that filename. Use a four-part numeric tag such as `v2.10.10.0` that matches the EXE's file version.
 - The configured GitHub repository is the update source. It must allow public access for the helper to retrieve updates without GitHub credentials. The helper uses HTTPS, checks the download against the asset size and SHA-256 digest from GitHub, and verifies the EXE version before replacing the app. [GitHub release asset metadata](https://docs.github.com/en/rest/releases/assets#get-a-release-asset)
 - The installer waits for the old process and uses the existing single-instance lock before replacing the EXE. The previous executable is saved as `.zoom-helper-update/Previous.exe` in the program folder. If the new process exits before its window is ready, the installer restores and restarts the previous EXE. If startup stalls with the new process still open, it displays the backup path.
 - Profile files live beside the EXE and are outside the replacement process. Keep profile formats readable by the previous version so rollback can reuse the same data.

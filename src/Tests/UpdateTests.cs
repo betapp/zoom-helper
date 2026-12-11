@@ -18,6 +18,7 @@ namespace ZoomHelper.Tests
         internal static void Run()
         {
             TestRunner.Run("Updates compare numeric versions and select the official EXE", LatestRelease);
+            TestRunner.Run("Updates support the renamed release EXE and older releases", ReleaseAssetNames);
             TestRunner.Run("Startup shows patches inline and important updates in a dialog", StartupNotice);
             TestRunner.Run("Update failures distinguish TLS, verification, and local Windows errors", UpdateFailureDetails);
             TestRunner.Run("Updates reject malformed metadata and unexpected download hosts", RejectUnexpectedRelease);
@@ -39,6 +40,21 @@ namespace ZoomHelper.Tests
             Assert.True(latest.Update == null, "Do not reinstall the same version.");
             Assert.True(latest.Notes.Contains("zoom-helper:important"), "Keep release notes even when the version is current.");
             Assert.True(Read(release, new Version(2, 11, 0, 0)).Update == null, "Do not downgrade.");
+        }
+
+        private static void ReleaseAssetNames()
+        {
+            var installed = new Version(2, 10, 9, 0);
+            string digest = new string('a', 64);
+            string legacyDigest = new string('b', 64);
+            string both = ReleaseDocument(Project, digest, legacyDigest);
+            Assert.Equal(digest, Read(both, installed).Update.Digest, "Prefer the renamed asset when both names are available.");
+
+            string legacy = ReleaseDocument(Project, legacyDigest).Replace("Zoom-Phone-Helper.exe", "Zoom-Helper.exe");
+            Assert.Equal(legacyDigest, Read(legacy, installed).Update.Digest, "Accept releases that use the legacy asset name.");
+
+            string duplicate = both.Replace("Zoom-Helper.exe", "Zoom-Phone-Helper.exe");
+            Assert.Throws<InvalidDataException>(() => Read(duplicate, installed), "Require a unique asset for the chosen name.");
         }
 
         private static void StartupNotice()
@@ -114,7 +130,7 @@ namespace ZoomHelper.Tests
         {
             using (var folder = new TestFolder())
             {
-                string executable = folder.File("Zoom-Helper.exe");
+                string executable = folder.File("Zoom-Phone-Helper.exe");
                 string profile = folder.File("profile - sample.json");
                 const string oldExe = "old executable fixture";
                 const string profileData = "{ \"contacts\": [] }";
@@ -138,7 +154,7 @@ namespace ZoomHelper.Tests
         {
             using (var folder = new TestFolder())
             {
-                string executable = folder.File("Zoom-Helper.exe");
+                string executable = folder.File("Zoom-Phone-Helper.exe");
                 File.WriteAllText(executable, "unchanged");
                 string candidate = CandidateFixture(folder);
                 var installer = new UpdateInstaller(executable);
@@ -164,11 +180,18 @@ namespace ZoomHelper.Tests
                 return GitHubUpdate.ReadRelease(stream, new Uri(Project), installed);
         }
 
-        private static string ReleaseDocument(string downloadProject, string digest)
+        private static string ReleaseDocument(string downloadProject, string digest, string legacyDigest = null)
         {
-            return "{\"tag_name\":\"" + Tag + "\",\"draft\":false,\"prerelease\":false,\"assets\":[{" +
-                "\"name\":\"Zoom-Helper.exe\",\"size\":111104,\"digest\":\"sha256:" + digest + "\"," +
-                "\"browser_download_url\":\"" + downloadProject + "/releases/download/" + Tag + "/Zoom-Helper.exe\"}]}";
+            string assets = ReleaseAsset(downloadProject, "Zoom-Phone-Helper.exe", digest);
+            if (legacyDigest != null)
+                assets += "," + ReleaseAsset(downloadProject, "Zoom-Helper.exe", legacyDigest);
+            return "{\"tag_name\":\"" + Tag + "\",\"draft\":false,\"prerelease\":false,\"assets\":[" + assets + "]}";
+        }
+
+        private static string ReleaseAsset(string downloadProject, string name, string digest)
+        {
+            return "{\"name\":\"" + name + "\",\"size\":111104,\"digest\":\"sha256:" + digest + "\"," +
+                "\"browser_download_url\":\"" + downloadProject + "/releases/download/" + Tag + "/" + name + "\"}";
         }
 
         private static string Digest(string file)

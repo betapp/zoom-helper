@@ -27,7 +27,8 @@ namespace ZoomHelper
     {
         private const long MaximumPackageSize = 32 * 1024 * 1024;
         private const int TimeoutMilliseconds = 12000;
-        private const string AssetName = "Zoom-Helper.exe";
+        private const string AssetName = "Zoom-Phone-Helper.exe";
+        private const string LegacyAssetName = "Zoom-Helper.exe";
         internal readonly Version Version;
         internal readonly string Digest;
         internal readonly bool IsImportant;
@@ -61,12 +62,15 @@ namespace ZoomHelper
             if (version <= installed)
                 return new GitHubRelease(version, release.Body, null);
 
-            var assets = (release.Assets ?? new Asset[0]).Where(asset => asset != null && asset.Name == AssetName).ToArray();
-            if (assets.Length != 1)
-                throw new InvalidDataException("The release must contain one Zoom-Helper.exe asset.");
+            var assets = release.Assets ?? new Asset[0];
+            var matches = assets.Where(asset => asset != null && asset.Name == AssetName).ToArray();
+            if (matches.Length == 0)
+                matches = assets.Where(asset => asset != null && asset.Name == LegacyAssetName).ToArray();
+            if (matches.Length != 1)
+                throw new InvalidDataException("The release does not identify a unique update EXE.");
 
-            var assetFile = assets[0];
-            var expected = new Uri(project.AbsoluteUri.TrimEnd('/') + "/releases/download/" + release.Tag + "/" + AssetName);
+            var assetFile = matches[0];
+            var expected = new Uri(project.AbsoluteUri.TrimEnd('/') + "/releases/download/" + release.Tag + "/" + assetFile.Name);
             if (assetFile.Url != expected.AbsoluteUri || assetFile.Size <= 0 || assetFile.Size > MaximumPackageSize ||
                 assetFile.Digest == null || !assetFile.Digest.StartsWith("sha256:", StringComparison.Ordinal) ||
                 !IsDigest(assetFile.Digest.Substring(7)))
