@@ -231,7 +231,7 @@ namespace ZoomHelper
 
         private static void Report(string message)
         {
-            MessageBox.Show(message, Localize.Get("CheckUpdates"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(message, Localize.Get("UpdateDialogTitle"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         private static string Quote(string value)

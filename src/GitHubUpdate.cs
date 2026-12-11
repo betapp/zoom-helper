@@ -6,6 +6,7 @@ using System.Net;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
 using System.Security.Cryptography;
+using System.Threading;
 
 namespace ZoomHelper
 {
@@ -27,6 +28,7 @@ namespace ZoomHelper
     {
         private const long MaximumPackageSize = 32 * 1024 * 1024;
         private const int TimeoutMilliseconds = 12000;
+        private const int DownloadTimeoutMilliseconds = 45000;
         private const string AssetName = "Zoom-Phone-Helper.exe";
         private const string LegacyAssetName = "Zoom-Helper.exe";
         internal readonly Version Version;
@@ -84,32 +86,49 @@ namespace ZoomHelper
 
         internal void Download(string destination)
         {
-            Uri url = downloadUrl;
-            for (int hop = 0; hop < 5; hop++)
+            using (var content = ReadPackage())
             {
-                using (var response = (HttpWebResponse)Request(url, "application/octet-stream").GetResponse())
+                if (content.Length != size || !MatchesDigest(content, Digest))
+                    throw new InvalidDataException("The downloaded file failed its size or SHA-256 check.");
+
+                content.Position = 0;
+                AtomicFile.Write(destination, File.Exists(destination), content.CopyTo);
+            }
+            VerifyFile(destination, Version, Digest);
+        }
+
+        private MemoryStream ReadPackage()
+        {
+            Uri url = downloadUrl;
+            using (var deadline = new CancellationTokenSource(DownloadTimeoutMilliseconds))
+            {
+                try
                 {
-                    if (response.StatusCode == HttpStatusCode.OK)
+                    for (int hop = 0; hop < 5; hop++)
                     {
-                        using (var content = ReadLimited(response.GetResponseStream(), size))
+                        var request = Request(url, "application/octet-stream");
+                        using (deadline.Token.Register(request.Abort))
+                        using (var response = (HttpWebResponse)request.GetResponse())
                         {
-                            if (content.Length != size || !MatchesDigest(content, Digest))
-                                throw new InvalidDataException("The downloaded file failed its size or SHA-256 check.");
+                            if (response.StatusCode == HttpStatusCode.OK)
+                                return ReadLimited(response.GetResponseStream(), size, DownloadTimeoutMilliseconds);
 
-                            content.Position = 0;
-                            AtomicFile.Write(destination, File.Exists(destination), content.CopyTo);
+                            Uri redirect;
+                            int status = (int)response.StatusCode;
+                            if (status < 300 || status > 399 ||
+                                !Uri.TryCreate(url, response.Headers[HttpResponseHeader.Location], out redirect) ||
+                                !IsDownloadHost(redirect))
+                                throw new InvalidDataException("Unexpected release download response.");
+                            url = redirect;
                         }
-                        VerifyFile(destination, Version, Digest);
-                        return;
                     }
-
-                    Uri redirect;
-                    int status = (int)response.StatusCode;
-                    if (status < 300 || status > 399 ||
-                        !Uri.TryCreate(url, response.Headers[HttpResponseHeader.Location], out redirect) ||
-                        !IsDownloadHost(redirect))
-                        throw new InvalidDataException("Unexpected release download response.");
-                    url = redirect;
+                }
+                catch (Exception error)
+                {
+                    if (!deadline.IsCancellationRequested ||
+                        !(error is WebException || error is IOException || error is ObjectDisposedException))
+                        throw;
+                    throw new WebException("The release download timed out.", error, WebExceptionStatus.Timeout, null);
                 }
             }
 
@@ -134,7 +153,7 @@ namespace ZoomHelper
             return request;
         }
 
-        private static MemoryStream ReadLimited(Stream input, long limit)
+        private static MemoryStream ReadLimited(Stream input, long limit, int timeoutMilliseconds = TimeoutMilliseconds)
         {
             var result = new MemoryStream();
             try
@@ -146,8 +165,10 @@ namespace ZoomHelper
                     int read;
                     while ((read = input.Read(buffer, 0, buffer.Length)) != 0)
                     {
-                        if (result.Length + read > limit || elapsed.ElapsedMilliseconds > TimeoutMilliseconds)
-                            throw new InvalidDataException("The response exceeded the size or time limit.");
+                        if (elapsed.ElapsedMilliseconds > timeoutMilliseconds)
+                            throw new WebException("The response timed out.", WebExceptionStatus.Timeout);
+                        if (result.Length + read > limit)
+                            throw new InvalidDataException("The response exceeded the size limit.");
                         result.Write(buffer, 0, read);
                     }
                 }

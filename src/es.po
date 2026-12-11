@@ -452,6 +452,14 @@ msgctxt "Open"
 msgid "Open"
 msgstr "Abrir"
 
+msgctxt "Repository"
+msgid "GitHub"
+msgstr "GitHub"
+
+msgctxt "RepositoryOpenFailed"
+msgid "The repository could not be opened in your browser.\n\n{0}"
+msgstr "No se pudo abrir el repositorio en el navegador.\n\n{0}"
+
 msgctxt "OpenMenu"
 msgid "Open menu"
 msgstr "Abrir menú"
@@ -781,6 +789,10 @@ msgctxt "HelpLogText"
 msgid "Review confirmed renames and errors."
 msgstr "Consulta los cambios de nombre confirmados y los errores."
 
+msgctxt "UpdateDialogTitle"
+msgid "Update"
+msgstr "Actualización"
+
 msgctxt "UpdateCurrent"
 msgid "Version {0} is up to date."
 msgstr "La versión {0} está actualizada."
@@ -853,6 +865,10 @@ msgctxt "UpdateHttpFailure"
 msgid "GitHub returned HTTP {0}."
 msgstr "GitHub devolvió el estado HTTP {0}."
 
+msgctxt "UpdateRenameTimeout"
+msgid "Zoom is still renaming participants. Try the update again after renaming has finished."
+msgstr "Zoom todavía está cambiando el nombre de participantes. Vuelve a intentar la actualización cuando termine."
+
 msgctxt "UpdateNetworkTimeout"
 msgid "GitHub did not respond in time."
 msgstr "GitHub no respondió a tiempo."
@@ -870,8 +886,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows no pudo iniciar el actualizador. Error {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Updates\n\n- Open an available update to read its release notes and choose **Update** to install it.\n- The dialog shows an animated progress bar while the app downloads and verifies the update and prepares to restart."
-msgstr "### Actualizaciones\n\n- Abre una actualización disponible para leer las notas de la versión y selecciona **Actualizar** para instalarla.\n- El diálogo muestra una barra de progreso animada mientras la aplicación descarga y verifica la actualización y prepara el reinicio."
+msgid "### Updates\n\n- An update download is limited to 45 seconds. If an active Zoom rename takes longer than 30 seconds to finish, the update stops so you can retry.\n- Update check messages use the title **Update**.\n\n### Menu\n\n- **GitHub** opens the project repository in your browser."
+msgstr "### Actualizaciones\n\n- La descarga tiene un límite de 45 segundos. Si un cambio de nombre en Zoom tarda más de 30 segundos en terminar, la actualización se detiene y se puede reintentar.\n- Los mensajes de comprobación llevan el título **Actualización**.\n\n### Menú\n\n- **GitHub** abre el repositorio del proyecto en el navegador."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."

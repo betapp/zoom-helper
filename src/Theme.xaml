@@ -215,6 +215,13 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <GeometryGroup x:Key="GitBranchIcon">
+        <PathGeometry Figures="M3,5 V11 M11,5 C11,8 7,9 3,9" />
+        <EllipseGeometry Center="3,3" RadiusX="2" RadiusY="2" />
+        <EllipseGeometry Center="11,3" RadiusX="2" RadiusY="2" />
+        <EllipseGeometry Center="3,13" RadiusX="2" RadiusY="2" />
+    </GeometryGroup>
+
     <Style x:Key="ProfileMenuItem" TargetType="MenuItem">
         <Setter Property="Foreground" Value="{StaticResource Text}" />
         <Setter Property="FontSize" Value="13" />
@@ -229,6 +236,7 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock x:Name="Check" Text="✓" Foreground="{StaticResource Accent}"
                                        VerticalAlignment="Center" Visibility="Hidden" />
+                            <ContentPresenter x:Name="MenuIcon" ContentSource="Icon" HorizontalAlignment="Left" VerticalAlignment="Center" />
                             <ContentPresenter Grid.Column="1" ContentSource="Header" RecognizesAccessKey="True" />
                         </Grid>
                     </Border>

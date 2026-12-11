@@ -22,6 +22,7 @@ namespace ZoomHelper.Tests
             TestRunner.Run("Updates support the renamed release EXE and older releases", ReleaseAssetNames);
             TestRunner.Run("The update notice and manual check open the release notes before installing", UpdateDialogEntryPoints);
             TestRunner.Run("The update dialog keeps its release notes visible during download", DownloadProgress);
+            TestRunner.Run("Installing an update waits only a limited time for a Zoom rename", RenameTimeout);
             TestRunner.Run("Update failures distinguish TLS, verification, and local Windows errors", UpdateFailureDetails);
             TestRunner.Run("Updates reject malformed metadata and unexpected download hosts", RejectUnexpectedRelease);
             TestRunner.Run("A verified update preserves a recoverable executable and its profile", ReplaceAndRestore);
@@ -90,6 +91,13 @@ namespace ZoomHelper.Tests
 
                 TestRunner.Wait(prompt.Check(true));
                 Assert.True(dialogs.IsOpen, "Manually checking opens the patch dialog immediately.");
+                dialogs.Close();
+
+                candidate = Read(release, candidate.Version);
+                TestRunner.Wait(prompt.Check(true));
+                var currentDialog = (FrameworkElement)dialogContent.Content;
+                Assert.Equal("Update", ((TextBlock)currentDialog.FindName("NoticeTitle")).Text,
+                    "The update check result uses the short dialog title.");
                 dialogs.Close();
 
                 candidate = Read(release, new Version(2, 9, 0, 0));
@@ -163,6 +171,16 @@ namespace ZoomHelper.Tests
             finally { window.Close(); }
         }
 
+        private static void RenameTimeout()
+        {
+            int checks = 0;
+            TestRunner.Wait(UpdatePrompt.WaitForZoomRename(() => checks++ == 0, TimeSpan.FromSeconds(2)));
+            Assert.Equal(2, checks, "Proceed when the active rename finishes.");
+            Assert.Throws<TimeoutException>(() =>
+                TestRunner.Wait(UpdatePrompt.WaitForZoomRename(() => true, TimeSpan.Zero)),
+                "Abort before replacing the app if Zoom keeps renaming past the deadline.");
+        }
+
         private static void UpdateFailureDetails()
         {
             Assert.Equal(Localize.Get("UpdateTlsFailure"),
@@ -171,6 +189,11 @@ namespace ZoomHelper.Tests
             Assert.Equal(Localize.Get("UpdateVerificationFailure"),
                 UpdatePrompt.DescribeFailure(new InvalidDataException()),
                 "Report the failed verification.");
+            Assert.Equal(Localize.Get("UpdateNetworkTimeout"),
+                UpdatePrompt.DescribeFailure(new WebException("Timeout", WebExceptionStatus.Timeout)),
+                "A stalled connection is reported as a download timeout.");
+            Assert.Equal(Localize.Get("UpdateRenameTimeout"),
+                UpdatePrompt.DescribeFailure(new TimeoutException()), "Explain that Zoom is still renaming.");
             Assert.Equal(Localize.Get("FileAccessDenied"),
                 UpdatePrompt.DescribeFailure(new UnauthorizedAccessException()),
                 "Explain a local permission error.");

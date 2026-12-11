@@ -452,6 +452,14 @@ msgctxt "Open"
 msgid "Open"
 msgstr "Відкрити"
 
+msgctxt "Repository"
+msgid "GitHub"
+msgstr "GitHub"
+
+msgctxt "RepositoryOpenFailed"
+msgid "The repository could not be opened in your browser.\n\n{0}"
+msgstr "Не вдалося відкрити репозиторій у браузері.\n\n{0}"
+
 msgctxt "OpenMenu"
 msgid "Open menu"
 msgstr "Відкрити меню"
@@ -781,6 +789,10 @@ msgctxt "HelpLogText"
 msgid "Review confirmed renames and errors."
 msgstr "Переглядайте підтверджені перейменування й помилки."
 
+msgctxt "UpdateDialogTitle"
+msgid "Update"
+msgstr "Оновлення"
+
 msgctxt "UpdateCurrent"
 msgid "Version {0} is up to date."
 msgstr "Версія {0} актуальна."
@@ -853,6 +865,10 @@ msgctxt "UpdateHttpFailure"
 msgid "GitHub returned HTTP {0}."
 msgstr "GitHub повернув статус HTTP {0}."
 
+msgctxt "UpdateRenameTimeout"
+msgid "Zoom is still renaming participants. Try the update again after renaming has finished."
+msgstr "Zoom ще перейменовує учасників. Повторіть спробу оновлення після завершення перейменування."
+
 msgctxt "UpdateNetworkTimeout"
 msgid "GitHub did not respond in time."
 msgstr "GitHub не відповів вчасно."
@@ -870,8 +886,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows не вдалося запустити оновлення. Помилка {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Updates\n\n- Open an available update to read its release notes and choose **Update** to install it.\n- The dialog shows an animated progress bar while the app downloads and verifies the update and prepares to restart."
-msgstr "### Оновлення\n\n- Відкрийте доступне оновлення, щоб прочитати примітки до випуску, і натисніть **Оновити**, щоб його встановити.\n- У діалозі відображається анімований індикатор, поки програма завантажує та перевіряє оновлення й готується до перезапуску."
+msgid "### Updates\n\n- An update download is limited to 45 seconds. If an active Zoom rename takes longer than 30 seconds to finish, the update stops so you can retry.\n- Update check messages use the title **Update**.\n\n### Menu\n\n- **GitHub** opens the project repository in your browser."
+msgstr "### Оновлення\n\n- Завантаження оновлення обмежено 45 секундами. Якщо поточне перейменування в Zoom не завершиться за 30 секунд, оновлення зупиниться й його можна буде повторити.\n- Повідомлення перевірки мають заголовок **Оновлення**.\n\n### Меню\n\n- Пункт **GitHub** відкриває репозиторій проєкту в браузері."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."

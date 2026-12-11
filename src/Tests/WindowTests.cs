@@ -234,9 +234,13 @@ namespace ZoomHelper.Tests
                     main.Start(folder.Path);
                     Click((Button)Dialog(window).FindName("OpenProfile"));
                     var menu = ((Button)window.FindName("AppMenuButton")).ContextMenu;
-                    var expectedHeaders = new[] { "Pulse the participant list", "Check for updates", "Help", "About Zoom Phone Helper" };
+                    var expectedHeaders = new[] { "Pulse the participant list", "Check for updates", "Help", "About Zoom Phone Helper", "GitHub" };
                     Assert.True(menu.Items.OfType<MenuItem>().Select(item => item.Header).SequenceEqual(expectedHeaders),
-                        "The menu lists pulse, updates, help, and about in order.");
+                        "The menu lists the app actions in order, followed by GitHub.");
+                    var repository = (MenuItem)menu.Items[menu.Items.Count - 1];
+                    var gitIcon = repository.Icon as System.Windows.Shapes.Path;
+                    Assert.True(gitIcon != null && gitIcon.Data != null, "The repository link has a Git branch icon.");
+                    Assert.Equal(Program.UpdatePageUrl, repository.ToolTip, "The repository link displays the configured GitHub address.");
                     var help = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Help"));
                     Assert.Equal("F1", help.InputGestureText, "The help menu item shows the keyboard shortcut.");
                     help.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));

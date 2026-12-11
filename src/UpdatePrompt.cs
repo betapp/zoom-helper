@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Runtime.Serialization;
@@ -118,8 +119,7 @@ namespace ZoomHelper
                 var installer = new UpdateInstaller(UpdateInstaller.RunningExecutable);
                 await Task.Run(() => installer.Stage(update));
                 showStatus(Localize.Get("UpdateRestarting"));
-                while (zoomIsRenaming())
-                    await Task.Delay(150);
+                await WaitForZoomRename(zoomIsRenaming, TimeSpan.FromSeconds(30));
 
                 saveWindow();
                 installer.Start(update);
@@ -146,6 +146,17 @@ namespace ZoomHelper
             }
         }
 
+        internal static async Task WaitForZoomRename(Func<bool> zoomIsRenaming, TimeSpan timeout)
+        {
+            var elapsed = Stopwatch.StartNew();
+            while (zoomIsRenaming())
+            {
+                if (elapsed.Elapsed >= timeout)
+                    throw new TimeoutException("Timed out waiting for the active Zoom rename.");
+                await Task.Delay(150);
+            }
+        }
+
         internal void ShowAbout()
         {
             bool hasReleaseNotes = latest != null && !string.IsNullOrWhiteSpace(latest.Notes);
@@ -157,7 +168,7 @@ namespace ZoomHelper
 
         private void Notify(string key, params object[] values)
         {
-            dialogs.Notify(Localize.Get("CheckUpdates"), Localize.Format(key, values));
+            dialogs.Notify(Localize.Get("UpdateDialogTitle"), Localize.Format(key, values));
         }
 
         internal static string DescribeFailure(Exception error)
@@ -180,6 +191,8 @@ namespace ZoomHelper
             }
             if (error is InvalidDataException || error is SerializationException)
                 return Localize.Get("UpdateVerificationFailure");
+            if (error is TimeoutException)
+                return Localize.Get("UpdateRenameTimeout");
             if (Program.IsFileError(error))
                 return Program.DescribeFileError(error);
             var windowsError = error as Win32Exception;
