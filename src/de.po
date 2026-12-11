@@ -11,8 +11,8 @@ msgid "About Zoom Phone Helper"
 msgstr "Über Zoom Phone Helper"
 
 msgctxt "AboutDetails"
-msgid "Developer\n@mullewapp\n\n© 2026 @mullewapp\nMIT License"
-msgstr "Entwickler\n@mullewapp\n\n© 2026 @mullewapp\nMIT-Lizenz"
+msgid "Developer\n@mullewapp\n\n© 2026 @mullewapp\nMIT License with the Commons Clause"
+msgstr "Entwickler\n@mullewapp\n\n© 2026 @mullewapp\nMIT-Lizenz mit Commons Clause"
 
 msgctxt "AddContact"
 msgid "+ Add contact"
@@ -886,8 +886,8 @@ msgid "Windows could not start the updater. Error {0}."
 msgstr "Windows konnte das Update-Programm nicht starten. Fehler {0}."
 
 msgctxt "EmbeddedReleaseNotes"
-msgid "### Updates\n\n- An update download is limited to 45 seconds. If an active Zoom rename takes longer than 30 seconds to finish, the update stops so you can retry.\n- Update check messages use the title **Update**.\n\n### Menu\n\n- **GitHub** opens the project repository in your browser."
-msgstr "### Updates\n\n- Ein Update-Download hat ein Zeitlimit von 45 Sekunden. Dauert eine laufende Zoom-Umbenennung länger als 30 Sekunden, endet der Update-Versuch und kann wiederholt werden.\n- Die Meldungen der Update-Prüfung tragen die Überschrift **Update**.\n\n### Menü\n\n- **GitHub** öffnet das Projekt-Repository im Browser."
+msgid "### License change\n\n- This release is available under the MIT License with the Commons Clause v1.0. Versions through v2.11.0.4 are available under the MIT License.\n- The full terms are available in the LICENSE file on GitHub and in **About** after installing this release."
+msgstr "### Lizenzwechsel\n\n- Für dieses Release gilt die MIT-Lizenz mit Commons Clause v1.0. Für Versionen bis einschließlich v2.11.0.4 gilt die MIT-Lizenz.\n- Den vollständigen Text findest du in der Datei LICENSE auf GitHub und nach der Installation unter **Über**."
 
 msgctxt "UpdateReleaseNotReachable"
 msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."

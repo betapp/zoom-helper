@@ -13,8 +13,8 @@ using System.Windows.Markup;
 [assembly: System.Reflection.AssemblyTitle("Zoom Phone Helper")]
 [assembly: System.Reflection.AssemblyProduct("Zoom Phone Helper")]
 [assembly: System.Reflection.AssemblyDescription("Match Zoom dial-in participants by their last four available phone digits")]
-[assembly: System.Reflection.AssemblyVersion("2.11.0.4")]
-[assembly: System.Reflection.AssemblyFileVersion("2.11.0.4")]
+[assembly: System.Reflection.AssemblyVersion("2.11.0.5")]
+[assembly: System.Reflection.AssemblyFileVersion("2.11.0.5")]
 [assembly: System.Reflection.AssemblyCopyright("© 2026 @mullewapp")]
 
 

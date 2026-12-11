@@ -8,4 +8,4 @@ Download `Zoom-Phone-Helper.exe` from [GitHub Releases](https://github.com/betap
 
 Run `.\src\Build.ps1` in Windows PowerShell to build `build\Zoom-Phone-Helper.exe`. Add `-Test` to run the tests.
 
-[MIT License](LICENSE)
+Starting with v2.11.0.5, Zoom Phone Helper is available under the [MIT License with the Commons Clause](LICENSE). Versions through v2.11.0.4 are available under the MIT License.
