@@ -1,0 +1,83 @@
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource DialogFrame}" MaxWidth="480">
+    <Border.Resources>
+        <Style x:Key="HelpIcon" TargetType="Path">
+            <Setter Property="Width" Value="14" />
+            <Setter Property="Height" Value="14" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="Stroke" Value="{StaticResource Accent}" />
+            <Setter Property="StrokeThickness" Value="1.3" />
+            <Setter Property="StrokeLineJoin" Value="Round" />
+            <Setter Property="StrokeStartLineCap" Value="Round" />
+            <Setter Property="StrokeEndLineCap" Value="Round" />
+        </Style>
+        <Style x:Key="HelpHeading" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="HelpText" TargetType="TextBlock">
+            <Setter Property="Margin" Value="22,4,0,0" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Border.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="HelpTitle" Text="{DynamicResource Loc.Help}" FontSize="20" FontWeight="SemiBold"
+                   Foreground="{StaticResource Text}" />
+        <ScrollViewer Grid.Row="1" Margin="0,12,0,16" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer.Resources>
+                <Style TargetType="ScrollBar" BasedOn="{StaticResource AppScrollBar}" />
+            </ScrollViewer.Resources>
+            <StackPanel>
+                <StackPanel Margin="0,0,0,12">
+                    <DockPanel>
+                        <Path x:Name="ContactsIcon" Style="{StaticResource HelpIcon}" Data="M3,3 H13 V13 H3 Z M5,6 H11 M5,9 H11" />
+                        <TextBlock x:Name="ContactsHeading" Style="{StaticResource HelpHeading}" Text="{DynamicResource Loc.HelpContactsHeading}" />
+                    </DockPanel>
+                    <TextBlock x:Name="ContactsText" Style="{StaticResource HelpText}" Text="{DynamicResource Loc.HelpContactsText}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,12">
+                    <DockPanel>
+                        <Path x:Name="ZoomIcon" Style="{StaticResource HelpIcon}" Data="M2,4 H11 V12 H2 Z M11,7 L15,5 V11 L11,9" />
+                        <TextBlock x:Name="ZoomHeading" Style="{StaticResource HelpHeading}" Text="{DynamicResource Loc.CheckZoom}" />
+                    </DockPanel>
+                    <TextBlock x:Name="ZoomText" Style="{StaticResource HelpText}" Text="{DynamicResource Loc.HelpZoomText}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,12">
+                    <DockPanel>
+                        <Path x:Name="AutopilotIcon" Style="{StaticResource HelpIcon}" Data="M8,3 A5,5 0 1 1 8,13 A5,5 0 1 1 8,3 M8,5.5 V8 L10,9.5" />
+                        <TextBlock x:Name="AutopilotHeading" Style="{StaticResource HelpHeading}" Text="{DynamicResource Loc.Autopilot}" />
+                    </DockPanel>
+                    <TextBlock x:Name="AutopilotText" Style="{StaticResource HelpText}" Text="{DynamicResource Loc.HelpAutopilotText}" />
+                </StackPanel>
+                <StackPanel Margin="0,0,0,12">
+                    <DockPanel>
+                        <Path x:Name="ConflictsIcon" Style="{StaticResource HelpIcon}" Data="M8,2 L15,14 H1 Z M8,6 V9 M8,11 V11.5" />
+                        <TextBlock x:Name="ConflictsHeading" Style="{StaticResource HelpHeading}" Text="{DynamicResource Loc.Conflicts}" />
+                    </DockPanel>
+                    <TextBlock x:Name="ConflictsText" Style="{StaticResource HelpText}" Text="{DynamicResource Loc.HelpConflictsText}" />
+                </StackPanel>
+                <StackPanel>
+                    <DockPanel>
+                        <Path x:Name="LogIcon" Style="{StaticResource HelpIcon}" Data="M3,2 H10 L13,5 V14 H3 Z M10,2 V5 H13 M5,8 H11 M5,11 H11" />
+                        <TextBlock x:Name="LogHeading" Style="{StaticResource HelpHeading}" Text="{DynamicResource Loc.Log}" />
+                    </DockPanel>
+                    <TextBlock x:Name="LogText" Style="{StaticResource HelpText}" Text="{DynamicResource Loc.HelpLogText}" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <Button Grid.Row="2" x:Name="CloseHelp" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"
+                Content="{DynamicResource Loc.Close}" IsDefault="True" />
+    </Grid>
+</Border>

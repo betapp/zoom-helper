@@ -1,0 +1,397 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        MinWidth="352" MinHeight="488"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Surface}"
+        Foreground="{StaticResource Text}" FontFamily="Segoe UI" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <Grid>
+        <Grid x:Name="DirectoryBody" Grid.IsSharedSizeScope="True" Margin="15,15,15,14" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="58" />
+                <RowDefinition Height="12" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Background="{StaticResource Panel}" BorderThickness="1" CornerRadius="11">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="BorderBrush" Value="{StaticResource Stroke}" />
+                            <Style.Triggers>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource FocusStroke}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid Margin="9,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="36" />
+                        </Grid.ColumnDefinitions>
+                        <Path Data="M13.5,13.5 L19,19 M15.5,9.5 A6,6 0 1 1 3.5,9.5 A6,6 0 1 1 15.5,9.5"
+                              Width="18" Height="18" Stretch="Uniform" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                              StrokeStartLineCap="Round" VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False" />
+                        <TextBox x:Name="Search" Grid.Column="1" Style="{StaticResource TextEntry}"
+                                 Background="Transparent" BorderThickness="0" Padding="0" Margin="3,0" FontSize="20"
+                                 Height="43" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource Loc.SearchName}" />
+                        <TextBlock x:Name="SearchPlaceholder" Grid.Column="1" Text="{DynamicResource Loc.SearchPlaceholder}" Margin="3,0"
+                                   Foreground="{StaticResource Muted}" FontSize="18" VerticalAlignment="Center"
+                                   TextTrimming="CharacterEllipsis" IsHitTestVisible="False" />
+                        <Button x:Name="Clear" Grid.Column="2" Width="34" Height="34" Padding="0"
+                                Style="{StaticResource AppButton}" Background="Transparent" BorderBrush="Transparent"
+                                ToolTip="{DynamicResource Loc.ClearSearchShortcut}" AutomationProperties.Name="{DynamicResource Loc.ClearSearch}">
+                            <Path Width="13" Height="13" Stretch="Uniform" Data="M0,0 L10,10 M10,0 L0,10"
+                                  Stroke="{StaticResource Accent}" StrokeThickness="1.8" StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round" IsHitTestVisible="False" />
+                        </Button>
+                    </Grid>
+                </Border>
+                <Button x:Name="AppMenuButton" Grid.Column="1" Width="42" Height="38" Margin="8,0,0,0" Padding="0"
+                        Style="{StaticResource AppButton}" ToolTip="{DynamicResource Loc.OpenMenu}" AutomationProperties.Name="{DynamicResource Loc.OpenMenu}">
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource ProfileMenu}" />
+                    </Button.ContextMenu>
+                    <Path Data="M0,0 H15 M0,6 H15 M0,12 H15" Stroke="{StaticResource Accent}" StrokeThickness="1.7"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" IsHitTestVisible="False" />
+                </Button>
+            </Grid>
+
+            <Grid Grid.Row="2" Margin="0,0,0,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="ProfileButton" Width="164"
+                        HorizontalAlignment="Left" Margin="0,0,6,0" Padding="7,0" Style="{StaticResource AppButton}"
+                        ToolTip="{Binding Text, ElementName=ActiveProfile}" AutomationProperties.Name="{DynamicResource Loc.ManageProfiles}">
+                    <Button.ContextMenu>
+                        <ContextMenu Style="{StaticResource ProfileMenu}" />
+                    </Button.ContextMenu>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ActiveProfile" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                        <Path Grid.Column="1" Data="M0,0 L4,4 L8,0" Stroke="{StaticResource Accent}" StrokeThickness="1.5"
+                              Margin="6,0,0,0" VerticalAlignment="Center" />
+                    </Grid>
+                </Button>
+                <Grid Style="{StaticResource WorkspaceActionGroup}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="WorkspaceAction" />
+                        <ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="Auto" SharedSizeGroup="WorkspaceAction" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="CheckZoom" MinWidth="96" Style="{StaticResource AppButton}"
+                            Content="{DynamicResource Loc.CheckZoom}" ToolTip="{DynamicResource Loc.CheckZoomHint}" />
+                    <ToggleButton x:Name="ToggleZoom" Grid.Column="2" Style="{StaticResource AutopilotSwitch}"
+                                  Content="{DynamicResource Loc.Autopilot}" ToolTip="{DynamicResource Loc.AutopilotHint}" />
+                </Grid>
+            </Grid>
+
+            <TabControl Grid.Row="3" x:Name="WorkspaceTabs" Style="{StaticResource WorkspaceTabs}">
+                <TabControl.Resources>
+                    <Style TargetType="TabItem" BasedOn="{StaticResource WorkspaceTab}" />
+                </TabControl.Resources>
+                <TabItem x:Name="ContactsTab" Header="{DynamicResource Loc.Contacts}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Border CornerRadius="0,0,10,10" Background="{StaticResource Panel}"
+                                BorderBrush="{StaticResource Stroke}" BorderThickness="1,0,1,1">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="35" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Border BorderBrush="{StaticResource Stroke}" BorderThickness="0,0,0,1">
+                                    <Grid Margin="12,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="88" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="53" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{DynamicResource Loc.PhoneSuffix}" VerticalAlignment="Center" Foreground="{StaticResource Muted}"
+                                                   FontSize="12" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{DynamicResource Loc.Name}" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource Muted}" FontSize="12" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ResultCount" Grid.Column="2" VerticalAlignment="Center"
+                                                   Foreground="{StaticResource Muted}" FontSize="12" Margin="4,0,6,0" />
+                                        <TextBlock Grid.Column="3" Text="{DynamicResource Loc.Status}" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                                   Foreground="{StaticResource Muted}" FontSize="12" FontWeight="SemiBold"
+                                                   ToolTip="{DynamicResource Loc.StatusHint}" />
+                                    </Grid>
+                                </Border>
+                                <ListBox x:Name="Results" Grid.Row="1" Padding="0,4" Style="{StaticResource AppListBox}"
+                                         AutomationProperties.Name="{DynamicResource Loc.FoundContacts}" VirtualizingPanel.VirtualizationMode="Recycling">
+                                    <ListBox.ItemContainerStyle>
+                                        <Style TargetType="ListBoxItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                            <Setter Property="Padding" Value="8,3" />
+                                            <Setter Property="Margin" Value="4,1" />
+                                            <Setter Property="MinHeight" Value="40" />
+                                            <Setter Property="AutomationProperties.ItemStatus" Value="{Binding PresenceText}" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="ListBoxItem">
+                                                        <Border x:Name="Row" Background="Transparent" BorderThickness="1"
+                                                                BorderBrush="Transparent" CornerRadius="6">
+                                                            <ContentPresenter Margin="{TemplateBinding Padding}" />
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter TargetName="Row" Property="Background" Value="{StaticResource RowHover}" />
+                                                            </Trigger>
+                                                            <Trigger Property="IsSelected" Value="True">
+                                                                <Setter TargetName="Row" Property="Background" Value="{StaticResource RowSelected}" />
+                                                                <Setter TargetName="Row" Property="BorderBrush" Value="#436FAC" />
+                                                            </Trigger>
+                                                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                                                <Setter TargetName="Row" Property="BorderBrush" Value="{StaticResource FocusStroke}" />
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ListBox.ItemContainerStyle>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="87" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="53" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Background="{StaticResource NumberPanel}" CornerRadius="5"
+                                                        Padding="7,2" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                                    <TextBlock Text="{Binding Number}" FontFamily="Consolas" FontSize="19"
+                                                               Foreground="{StaticResource Accent}" FontWeight="Bold" />
+                                                </Border>
+                                                <TextBlock Grid.Column="1" Text="{Binding Name}" ToolTip="{Binding Name}"
+                                                           TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                                           FontSize="15" Foreground="{StaticResource Text}" />
+                                                <Grid x:Name="PresenceBadge" Grid.Column="2" Width="20" Height="20"
+                                                      Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                      ToolTip="{Binding PresenceText}">
+                                                    <Ellipse x:Name="PresenceCircle" Stroke="{StaticResource Accent}" StrokeThickness="1" />
+                                                    <Path x:Name="PresenceCheck" Data="M0,4 L3.2,7.2 L10.2,0"
+                                                          Stroke="{StaticResource Accent}" StrokeThickness="1.6"
+                                                          StrokeDashArray="1.5,1.15" StrokeDashCap="Round"
+                                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Grid>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Presence}" Value="Online">
+                                                    <Setter TargetName="PresenceBadge" Property="Visibility" Value="Visible" />
+                                                    <Setter TargetName="PresenceBadge" Property="Opacity" Value="0.62" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Presence}" Value="Pending">
+                                                    <Setter TargetName="PresenceBadge" Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Presence}" Value="Renamed">
+                                                    <Setter TargetName="PresenceBadge" Property="Visibility" Value="Visible" />
+                                                    <Setter TargetName="PresenceCircle" Property="Stroke" Value="{StaticResource RenamedBlue}" />
+                                                    <Setter TargetName="PresenceCircle" Property="Fill" Value="{StaticResource RenamedBlue}" />
+                                                    <Setter TargetName="PresenceCheck" Property="Stroke" Value="White" />
+                                                    <Setter TargetName="PresenceCheck" Property="StrokeDashArray" Value="{x:Null}" />
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <TextBlock x:Name="Empty" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           IsHitTestVisible="False" Foreground="{StaticResource Muted}" FontSize="14" />
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="1" Margin="0,9,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="Add" Style="{StaticResource PrimaryButton}" Content="{DynamicResource Loc.AddContact}" Padding="5,0" ToolTip="{DynamicResource Loc.NewContactShortcut}" />
+                            <Grid Style="{StaticResource WorkspaceActionGroup}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="WorkspaceAction" />
+                                    <ColumnDefinition Width="6" />
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="WorkspaceAction" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="Edit" Style="{StaticResource AppButton}" Content="{DynamicResource Loc.Edit}" />
+                                <Button x:Name="Remove" Grid.Column="2" Style="{StaticResource AppButton}" Content="{DynamicResource Loc.Delete}" />
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+                <TabItem x:Name="ZoomLogTab" AutomationProperties.Name="{DynamicResource Loc.ZoomLog}">
+                    <TabItem.Header>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{DynamicResource Loc.Log}" />
+                            <Border Width="15" Height="15" CornerRadius="8" Margin="6,0,0,0" BorderThickness="1"
+                                    BorderBrush="{Binding Foreground, ElementName=ZoomLogAlert}"
+                                    Visibility="{Binding Visibility, ElementName=ZoomLogAlert}">
+                                <TextBlock x:Name="ZoomLogAlert" Text="!" FontSize="11" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                            </Border>
+                        </StackPanel>
+                    </TabItem.Header>
+                    <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Stroke}" BorderThickness="1,0,1,1" CornerRadius="0,0,10,10">
+                        <Grid>
+                            <ListBox x:Name="ZoomLog" Padding="3,4" Style="{StaticResource AppListBox}"
+                                     AutomationProperties.Name="{DynamicResource Loc.LogEntries}">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                        <Setter Property="Padding" Value="5,4" />
+                                        <Setter Property="AutomationProperties.ItemStatus" Value="{Binding SeverityText}" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="52" />
+                                                <ColumnDefinition Width="21" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Time}" FontSize="12" Foreground="{StaticResource Muted}" />
+                                            <Border x:Name="LogFlag" Grid.Column="1" Width="14" Height="14"
+                                                    HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="7"
+                                                    BorderThickness="1" Visibility="Hidden" ToolTip="{Binding SeverityText}">
+                                                <TextBlock x:Name="LogSymbol" Text="!" FontWeight="Bold" FontSize="10"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <TextBlock Grid.Column="2" Text="{Binding Message}" TextWrapping="Wrap" FontSize="12"
+                                                       Foreground="{StaticResource Text}" />
+                                        </Grid>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Severity}" Value="Warning">
+                                                <Setter TargetName="LogFlag" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="LogFlag" Property="BorderBrush" Value="{StaticResource Warning}" />
+                                                <Setter TargetName="LogSymbol" Property="Foreground" Value="{StaticResource Warning}" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Severity}" Value="Error">
+                                                <Setter TargetName="LogFlag" Property="Visibility" Value="Visible" />
+                                                <Setter TargetName="LogFlag" Property="BorderBrush" Value="{StaticResource Error}" />
+                                                <Setter TargetName="LogSymbol" Property="Foreground" Value="{StaticResource Error}" />
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <TextBlock Margin="9,8" Text="{DynamicResource Loc.EmptyLog}"
+                                       Foreground="{StaticResource Muted}" FontSize="12" IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasItems, ElementName=ZoomLog}" Value="False">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Row="4" Margin="0,10,0,0" Padding="9,7" CornerRadius="10"
+                    Background="{StaticResource Panel}" BorderBrush="{StaticResource Stroke}" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid x:Name="ZoomCheckIndicator" Width="24" Height="24" Margin="0,0,7,0" VerticalAlignment="Center"
+                          ToolTip="{DynamicResource Loc.ZoomCheckInactive}" AutomationProperties.Name="{DynamicResource Loc.ZoomCheckInactive}">
+                        <Ellipse x:Name="ZoomCheckCorona" Width="22" Height="22" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 Stroke="{StaticResource Accent}" StrokeThickness="1" IsHitTestVisible="False">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush>
+                                    <GradientStop Color="#0080B0FF" Offset="0.35" />
+                                    <GradientStop Color="#7080B0FF" Offset="0.76" />
+                                    <GradientStop Color="#0080B0FF" Offset="1" />
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, ElementName=ZoomCheckIndicator}" Value="Pulsing">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <DataTrigger.EnterActions>
+                                                <BeginStoryboard Name="CheckCoronaPulse">
+                                                    <Storyboard>
+                                                        <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1" To="0.15" Duration="0:0:0.72" />
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </DataTrigger.EnterActions>
+                                            <DataTrigger.ExitActions>
+                                                <RemoveStoryboard BeginStoryboardName="CheckCoronaPulse" />
+                                            </DataTrigger.ExitActions>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <Ellipse x:Name="ZoomCheckDot" Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="{StaticResource IdleDot}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, ElementName=ZoomCheckIndicator}" Value="Searching">
+                                            <Setter Property="Fill" Value="{StaticResource SearchingDot}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Tag, ElementName=ZoomCheckIndicator}" Value="Ready">
+                                            <Setter Property="Fill" Value="{StaticResource RenamedBlue}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Tag, ElementName=ZoomCheckIndicator}" Value="Pulsing">
+                                            <Setter Property="Fill" Value="{StaticResource RenamedBlue}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                    </Grid>
+                    <TextBlock x:Name="ZoomStatus" Grid.Column="1" Text="{DynamicResource Loc.AutopilotIdleChecking}"
+                               VerticalAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="{StaticResource Muted}"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <Button x:Name="OpenZoomConflicts" Grid.Column="2" Margin="7,0,0,0" Height="28" Padding="7,0"
+                            Style="{StaticResource AppButton}" FontSize="12" Content="{DynamicResource Loc.Conflicts}" IsEnabled="False"
+                            ToolTip="{DynamicResource Loc.ConflictsHint}" />
+                </Grid>
+            </Border>
+            <Button x:Name="PatchUpdateNotice" Grid.Row="5" Margin="0,6,0,0" Height="30"
+                    Style="{StaticResource AppButton}" Foreground="{StaticResource Accent}"
+                    HorizontalAlignment="Left" Visibility="Collapsed" />
+        </Grid>
+
+        <Border x:Name="DialogLayer" Background="#D0080B13" Visibility="Collapsed">
+            <ContentControl x:Name="DialogContent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle" />
+        </Border>
+    </Grid>
+</Window>

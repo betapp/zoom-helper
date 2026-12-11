@@ -1,0 +1,874 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Zoom Phone Helper\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgctxt "About"
+msgid "About Zoom Phone Helper"
+msgstr "About Zoom Phone Helper"
+
+msgctxt "AboutDetails"
+msgid "Developer\n@mullewapp\n\n© 2026 @mullewapp\nMIT License"
+msgstr "Developer\n@mullewapp\n\n© 2026 @mullewapp\nMIT License"
+
+msgctxt "AddContact"
+msgid "+ Add contact"
+msgstr "+ Add contact"
+
+msgctxt "AmbiguousRenameDialog"
+msgid "The Zoom rename dialog is visible, but its name field and confirmation button could not be identified unambiguously."
+msgstr "The Zoom rename dialog is visible, but its name field and confirmation button could not be identified unambiguously."
+
+msgctxt "ApplyInZoom"
+msgid "Apply in Zoom"
+msgstr "Apply in Zoom"
+
+msgctxt "ApplyMatchesHint"
+msgid "Apply all unambiguous matches in Zoom"
+msgstr "Apply all unambiguous matches in Zoom"
+
+msgctxt "AppTitle"
+msgid "Zoom Phone Helper · {0}"
+msgstr "Zoom Phone Helper · {0}"
+
+msgctxt "AssignContactHint"
+msgid "Assign the selected contact to this participant once"
+msgstr "Assign the selected contact to this participant once"
+
+msgctxt "Autopilot"
+msgid "Autopilot"
+msgstr "Autopilot"
+
+#, csharp-format
+msgctxt "AutopilotAttemptFailed"
+msgid "Autopilot on · Failed attempt {0} of {1} · {2}"
+msgstr "Autopilot on · Failed attempt {0} of {1} · {2}"
+
+#, csharp-format
+msgctxt "AutopilotFailureLog"
+msgid "Autopilot stopped after {0} consecutive failures."
+msgstr "Autopilot stopped after {0} consecutive failures."
+
+msgctxt "AutopilotHint"
+msgid "Check the participant list regularly and apply unambiguous matches"
+msgstr "Check the participant list regularly and apply unambiguous matches"
+
+msgctxt "AutopilotIdleChecking"
+msgid "Autopilot off · Checking Zoom window…"
+msgstr "Autopilot off · Checking Zoom window…"
+
+msgctxt "AutopilotOff"
+msgid "Autopilot off"
+msgstr "Autopilot off"
+
+msgctxt "AutopilotSearching"
+msgid "Autopilot on · Looking for Zoom…"
+msgstr "Autopilot on · Looking for Zoom…"
+
+msgctxt "AutopilotStopping"
+msgid "Autopilot will stop after the current rename…"
+msgstr "Autopilot will stop after the current rename…"
+
+msgctxt "Cancel"
+msgid "Cancel"
+msgstr "Cancel"
+
+msgctxt "CannotReadParticipants"
+msgid "Windows could not read the Zoom participant list."
+msgstr "Windows could not read the Zoom participant list."
+
+msgctxt "CannotReadParticipantsRetry"
+msgid "Windows could not read the Zoom participant list. Please check again."
+msgstr "Windows could not read the Zoom participant list. Please check again."
+
+msgctxt "CannotReadZoom"
+msgid "Windows could not read Zoom."
+msgstr "Windows could not read Zoom."
+
+msgctxt "CheckAgain"
+msgid "Check again"
+msgstr "Check again"
+
+msgctxt "CheckExistingDialogsStep"
+msgid "check for open Zoom menus and dialogs"
+msgstr "check for open Zoom menus and dialogs"
+
+msgctxt "CheckingPhoneParticipants"
+msgid "Checking dial-in participants…"
+msgstr "Checking dial-in participants…"
+
+msgctxt "CheckOpenRenameDialogStep"
+msgid "check the open rename dialog"
+msgstr "check the open rename dialog"
+
+msgctxt "CheckPrefilledNameStep"
+msgid "check the prefilled name"
+msgstr "check the prefilled name"
+
+msgctxt "CheckUpdates"
+msgid "Check for updates"
+msgstr "Check for updates"
+
+msgctxt "CheckZoom"
+msgid "Check Zoom"
+msgstr "Check Zoom"
+
+msgctxt "CheckZoomHint"
+msgid "Match visible dial-in participants to this profile"
+msgstr "Match visible dial-in participants to this profile"
+
+msgctxt "ChoosePhoneAndContact"
+msgid "Select the phone number and the matching contact."
+msgstr "Select the phone number and the matching contact."
+
+msgctxt "ChooseProfileForZoom"
+msgid "Select a profile to check Zoom."
+msgstr "Select a profile to check Zoom."
+
+msgctxt "ClearSearch"
+msgid "Clear search"
+msgstr "Clear search"
+
+msgctxt "ClearSearchShortcut"
+msgid "Clear search (Esc)"
+msgstr "Clear search (Esc)"
+
+msgctxt "Close"
+msgid "Close"
+msgstr "Close"
+
+msgctxt "CloseAnyway"
+msgid "Close anyway"
+msgstr "Close anyway"
+
+msgctxt "CloseExistingZoomDialog"
+msgid "Close the open Zoom menu or dialog first."
+msgstr "Close the open Zoom menu or dialog first."
+
+msgctxt "ConfirmButtonUnavailable"
+msgid "The confirmation button in the Zoom dialog was unavailable."
+msgstr "The confirmation button in the Zoom dialog was unavailable."
+
+#, csharp-format
+msgctxt "ConfirmDeleteContact"
+msgid "Delete contact “{0}”?"
+msgstr "Delete contact “{0}”?"
+
+#, csharp-format
+msgctxt "ConfirmDeleteProfile"
+msgid "Delete profile “{0}”? Contacts in this profile: {1}."
+msgstr "Delete profile “{0}”? Contacts in this profile: {1}."
+
+#, csharp-format
+msgctxt "ConfirmedRenameCount"
+msgid "Confirmed in Zoom: {0}."
+msgstr "Confirmed in Zoom: {0}."
+
+#, csharp-format
+msgctxt "ConfirmedRenameCountWithError"
+msgid "Confirmed in Zoom: {0}. See the affected contact for details."
+msgstr "Confirmed in Zoom: {0}. See the affected contact for details."
+
+msgctxt "ConfirmNameStep"
+msgid "confirm the name in Zoom"
+msgstr "confirm the name in Zoom"
+
+#, csharp-format
+msgctxt "ConflictCount"
+msgid "Conflicts ({0})"
+msgstr "Conflicts ({0})"
+
+msgctxt "ConflictingNumbers"
+msgid "Phone numbers with matching conflicts"
+msgstr "Phone numbers with matching conflicts"
+
+msgctxt "Conflicts"
+msgid "Conflicts"
+msgstr "Conflicts"
+
+msgctxt "ConflictsHint"
+msgid "Match phone numbers to contacts manually"
+msgstr "Match phone numbers to contacts manually"
+
+msgctxt "ContactAlreadyConfirmed"
+msgid "The matching contact is already confirmed in Zoom."
+msgstr "The matching contact is already confirmed in Zoom."
+
+#, csharp-format
+msgctxt "ContactAndPhone"
+msgid "{0} · Phone: {1}"
+msgstr "{0} · Phone: {1}"
+
+#, csharp-format
+msgctxt "ContactConfirmed"
+msgid "{0} was confirmed in Zoom."
+msgstr "{0} was confirmed in Zoom."
+
+#, csharp-format
+msgctxt "ContactCount"
+msgid "Contacts: {0}"
+msgstr "Contacts: {0}"
+
+#, csharp-format
+msgctxt "ContactRenamed"
+msgid "{0} · Renamed"
+msgstr "{0} · Renamed"
+
+msgctxt "Contacts"
+msgid "Contacts"
+msgstr "Contacts"
+
+msgctxt "CreateProfile"
+msgid "Create a profile"
+msgstr "Create a profile"
+
+msgctxt "CreateProfileHint"
+msgid "Create a profile to get started."
+msgstr "Create a profile to get started."
+
+#, csharp-format
+msgctxt "CurrentProfile"
+msgid "Profile “{0}”"
+msgstr "Profile “{0}”"
+
+msgctxt "Delete"
+msgid "Delete"
+msgstr "Delete"
+
+msgctxt "DeleteContact"
+msgid "Delete contact"
+msgstr "Delete contact"
+
+msgctxt "DeleteProfile"
+msgid "Delete profile"
+msgstr "Delete profile"
+
+msgctxt "DeleteProfileMenu"
+msgid "Delete profile…"
+msgstr "Delete profile…"
+
+msgctxt "DuplicateVisibleNumber"
+msgid "The same phone number appears more than once in Zoom."
+msgstr "The same phone number appears more than once in Zoom."
+
+msgctxt "Edit"
+msgid "Edit"
+msgstr "Edit"
+
+msgctxt "EditContact"
+msgid "Edit contact"
+msgstr "Edit contact"
+
+msgctxt "EmptyLog"
+msgid "No renames or errors yet"
+msgstr "No renames or errors yet"
+
+msgctxt "EnterContactNameStep"
+msgid "enter the contact name"
+msgstr "enter the contact name"
+
+msgctxt "EnterName"
+msgid "Enter a name on one line."
+msgstr "Enter a name on one line."
+
+msgctxt "EnterPhoneSuffix"
+msgid "Enter exactly four digits, for example 0007."
+msgstr "Enter exactly four digits, for example 0007."
+
+msgctxt "Error"
+msgid "Error"
+msgstr "Error"
+
+#, csharp-format
+msgctxt "ErrorWithFolder"
+msgid "{0}\n\nFolder: {1}"
+msgstr "{0}\n\nFolder: {1}"
+
+msgctxt "FileAccessDenied"
+msgid "Windows denied access. Check that this folder is writable."
+msgstr "Windows denied access. Check that this folder is writable."
+
+#, csharp-format
+msgctxt "FileIoError"
+msgid "Windows reported a file error (0x{0})."
+msgstr "Windows reported a file error (0x{0})."
+
+msgctxt "FileOrFolderMissing"
+msgid "The file or folder could not be found."
+msgstr "The file or folder could not be found."
+
+#, csharp-format
+msgctxt "FilteredContactCount"
+msgid "{0} of {1}"
+msgstr "{0} of {1}"
+
+msgctxt "FindParticipantStep"
+msgid "find the participant"
+msgstr "find the participant"
+
+msgctxt "FoundContacts"
+msgid "Matching contacts"
+msgstr "Matching contacts"
+
+msgctxt "FoundPartialList"
+msgid "Zoom window found · Only part of the participant list is visible."
+msgstr "Zoom window found · Only part of the participant list is visible."
+
+#, csharp-format
+msgctxt "FoundPhoneParticipants"
+msgid "Zoom window found · Dial-in participants detected: {0}."
+msgstr "Zoom window found · Dial-in participants detected: {0}."
+
+#, csharp-format
+msgctxt "IdleAutopilotStatus"
+msgid "Autopilot off · {0}"
+msgstr "Autopilot off · {0}"
+
+msgctxt "InvalidFileContents"
+msgid "The file contains invalid or unreadable data."
+msgstr "The file contains invalid or unreadable data."
+
+#, csharp-format
+msgctxt "InvalidProfileData"
+msgid "The profile file contains invalid data: {0}"
+msgstr "The profile file contains invalid data: {0}"
+
+msgctxt "InvalidProfileName"
+msgid "The profile name is invalid."
+msgstr "The profile name is invalid."
+
+msgctxt "LastFourDigits"
+msgid "Last four digits of the phone number"
+msgstr "Last four digits of the phone number"
+
+msgctxt "LoadContactsError"
+msgid "Could not load contacts"
+msgstr "Could not load contacts"
+
+msgctxt "Log"
+msgid "Log"
+msgstr "Log"
+
+msgctxt "LogEntries"
+msgid "Log entries"
+msgstr "Log entries"
+
+msgctxt "ManageProfiles"
+msgid "Switch or manage profiles"
+msgstr "Switch or manage profiles"
+
+msgctxt "MatchingConflicts"
+msgid "Matching conflicts"
+msgstr "Matching conflicts"
+
+msgctxt "MissingRenameDialog"
+msgid "Zoom did not show a readable rename dialog after the menu command."
+msgstr "Zoom did not show a readable rename dialog after the menu command."
+
+msgctxt "MultipleContactMatches"
+msgid "More than one contact in this profile matches."
+msgstr "More than one contact in this profile matches."
+
+msgctxt "MultiplePhoneMatches"
+msgid "More than one Zoom participant has these last digits."
+msgstr "More than one Zoom participant has these last digits."
+
+msgctxt "MultipleRenameCommands"
+msgid "More than one Rename command was found in the participant menu."
+msgstr "More than one Rename command was found in the participant menu."
+
+msgctxt "Name"
+msgid "Name"
+msgstr "Name"
+
+msgctxt "NameNotEntered"
+msgid "Zoom did not display the name after it was entered."
+msgstr "Zoom did not display the name after it was entered."
+
+msgctxt "NewContact"
+msgid "New contact"
+msgstr "New contact"
+
+msgctxt "NewContactShortcut"
+msgid "Add contact (Ctrl+N)"
+msgstr "Add contact (Ctrl+N)"
+
+msgctxt "NewLogError"
+msgid "New error in the log"
+msgstr "New error in the log"
+
+msgctxt "NewLogWarning"
+msgid "New warning in the log"
+msgstr "New warning in the log"
+
+msgctxt "NewProfile"
+msgid "New profile"
+msgstr "New profile"
+
+msgctxt "NewProfileMenu"
+msgid "New profile…"
+msgstr "New profile…"
+
+msgctxt "NoContactMatch"
+msgid "No matching contact in this profile."
+msgstr "No matching contact in this profile."
+
+msgctxt "NoContacts"
+msgid "No contacts yet"
+msgstr "No contacts yet"
+
+msgctxt "NoMatchingConflicts"
+msgid "No matching conflicts."
+msgstr "No matching conflicts."
+
+msgctxt "NoMatchingContacts"
+msgid "No matching contacts"
+msgstr "No matching contacts"
+
+msgctxt "NoReadablePhoneSuffix"
+msgid "Zoom window found · No readable phone suffixes."
+msgstr "Zoom window found · No readable phone suffixes."
+
+msgctxt "NoVisibleZoomWindow"
+msgid "No visible Zoom window found"
+msgstr "No visible Zoom window found"
+
+msgctxt "OfflinePresence"
+msgid "Offline"
+msgstr "Offline"
+
+msgctxt "Okay"
+msgid "OK"
+msgstr "OK"
+
+msgctxt "OnlinePresence"
+msgid "Online · Last digits visible in Zoom"
+msgstr "Online · Last digits visible in Zoom"
+
+msgctxt "Open"
+msgid "Open"
+msgstr "Open"
+
+msgctxt "OpenMenu"
+msgid "Open menu"
+msgstr "Open menu"
+
+msgctxt "OpenParticipantList"
+msgid "Zoom window found · Open the participant list in Zoom."
+msgstr "Zoom window found · Open the participant list in Zoom."
+
+msgctxt "OpenParticipantOptionsStep"
+msgid "open the participant options"
+msgstr "open the participant options"
+
+msgctxt "OpenProfileError"
+msgid "Could not open the profile"
+msgstr "Could not open the profile"
+
+msgctxt "OpenRenameDialogHint"
+msgid "Open Rename for the selected participant in Zoom and leave the dialog open."
+msgstr "Open Rename for the selected participant in Zoom and leave the dialog open."
+
+msgctxt "OpenRenameDialogStep"
+msgid "open the rename dialog"
+msgstr "open the rename dialog"
+
+msgctxt "PartialParticipantList"
+msgid "Only part of the Zoom participant list is visible."
+msgstr "Only part of the Zoom participant list is visible."
+
+msgctxt "ParticipantOptionsMissing"
+msgid "The options button was not found in the dial-in participant's row."
+msgstr "The options button was not found in the dial-in participant's row."
+
+msgctxt "PendingPresence"
+msgid "Matched · Rename not confirmed yet"
+msgstr "Matched · Rename not confirmed yet"
+
+#, csharp-format
+msgctxt "PhoneConflictLog"
+msgid "Phone: {0} · {1}"
+msgstr "Phone: {0} · {1}"
+
+msgctxt "PhoneMatches"
+msgid "Phone suffixes and matches"
+msgstr "Phone suffixes and matches"
+
+msgctxt "PhoneNumber"
+msgid "Phone number"
+msgstr "Phone number"
+
+msgctxt "PhoneSuffix"
+msgid "Last digits"
+msgstr "Last digits"
+
+msgctxt "PossibleContacts"
+msgid "Possible contacts"
+msgstr "Possible contacts"
+
+msgctxt "PossibleContactsHint"
+msgid "Possible contacts for the selected phone number"
+msgstr "Possible contacts for the selected phone number"
+
+msgctxt "ProfileActionError"
+msgid "Could not complete the profile action."
+msgstr "Could not complete the profile action."
+
+msgctxt "ProfileExists"
+msgid "A profile with that name already exists."
+msgstr "A profile with that name already exists."
+
+msgctxt "ProfileLanguageEnglish"
+msgid "English"
+msgstr "English"
+
+msgctxt "ProfileLanguageGerman"
+msgid "Deutsch"
+msgstr "Deutsch"
+
+msgctxt "ProfileLanguageRussian"
+msgid "Русский"
+msgstr "Русский"
+
+msgctxt "ProfileLanguageSpanish"
+msgid "Español"
+msgstr "Español"
+
+msgctxt "ProfileLanguageUkrainian"
+msgid "Українська"
+msgstr "Українська"
+
+msgctxt "ProfileName"
+msgid "Profile name"
+msgstr "Profile name"
+
+msgctxt "Profiles"
+msgid "Profiles"
+msgstr "Profiles"
+
+msgctxt "ReadingParticipantList"
+msgid "Reading the Zoom participant list…"
+msgstr "Reading the Zoom participant list…"
+
+msgctxt "RecheckingParticipant"
+msgid "Rechecking the Zoom participant and phone number…"
+msgstr "Rechecking the Zoom participant and phone number…"
+
+msgctxt "Reload"
+msgid "Reload"
+msgstr "Reload"
+
+msgctxt "Rename"
+msgid "Rename"
+msgstr "Rename"
+
+msgctxt "RenameCommandNotAccessible"
+msgid "Windows does not expose Rename through UI Automation or Active Accessibility."
+msgstr "Windows does not expose Rename through UI Automation or Active Accessibility."
+
+#, csharp-format
+msgctxt "RenameControlUnavailable"
+msgid "The Zoom control was no longer available during this step: {0}."
+msgstr "The Zoom control was no longer available during this step: {0}."
+
+#, csharp-format
+msgctxt "RenameCount"
+msgid "Rename ({0})"
+msgstr "Rename ({0})"
+
+msgctxt "RenameDialogMismatch"
+msgid "The Zoom dialog could not be matched to the dial-in participant."
+msgstr "The Zoom dialog could not be matched to the dial-in participant."
+
+msgctxt "RenamedPresence"
+msgid "Renamed and confirmed in Zoom"
+msgstr "Renamed and confirmed in Zoom"
+
+#, csharp-format
+msgctxt "RenameFailureLog"
+msgid "Error for {0} · {1}"
+msgstr "Error for {0} · {1}"
+
+msgctxt "RenameFieldUnavailable"
+msgid "Windows cannot edit the name field in the Zoom dialog."
+msgstr "Windows cannot edit the name field in the Zoom dialog."
+
+msgctxt "RenameNotConfirmed"
+msgid "Zoom has not confirmed the rename in the participant list yet."
+msgstr "Zoom has not confirmed the rename in the participant list yet."
+
+msgctxt "RenamePartialList"
+msgid "Only part of the participant list is visible, so the match cannot be verified."
+msgstr "Only part of the participant list is visible, so the match cannot be verified."
+
+msgctxt "RenameProfile"
+msgid "Rename profile"
+msgstr "Rename profile"
+
+msgctxt "RenameProfileMenu"
+msgid "Rename profile…"
+msgstr "Rename profile…"
+
+#, csharp-format
+msgctxt "RenameSuccessLog"
+msgid "{0} · Renamed in Zoom"
+msgstr "{0} · Renamed in Zoom"
+
+msgctxt "RenameTargetChanged"
+msgid "The participant can no longer be matched uniquely."
+msgstr "The participant can no longer be matched uniquely."
+
+#, csharp-format
+msgctxt "RenamingContact"
+msgid "Renaming {0} in Zoom…"
+msgstr "Renaming {0} in Zoom…"
+
+#, csharp-format
+msgctxt "RunningAutopilotStatus"
+msgid "Autopilot on · {0}"
+msgstr "Autopilot on · {0}"
+
+msgctxt "Save"
+msgid "Save"
+msgstr "Save"
+
+msgctxt "SaveChangeError"
+msgid "Could not save the change."
+msgstr "Could not save the change."
+
+msgctxt "SaveSettingsError"
+msgid "Could not save settings."
+msgstr "Could not save settings."
+
+msgctxt "SaveWindowSizeError"
+msgid "Could not save the window size"
+msgstr "Could not save the window size"
+
+msgctxt "ScreenPulseOption"
+msgid "Pulse the Zoom border"
+msgstr "Pulse the Zoom border"
+
+msgctxt "SearchName"
+msgid "Search by name or number"
+msgstr "Search by name or number"
+
+msgctxt "SearchPlaceholder"
+msgid "Name or number"
+msgstr "Name or number"
+
+msgctxt "Status"
+msgid "Status"
+msgstr "Status"
+
+msgctxt "StatusHint"
+msgid "Dashed means a rename is pending. Solid blue means Zoom confirmed it."
+msgstr "Dashed means a rename is pending. Solid blue means Zoom confirmed it."
+
+#, csharp-format
+msgctxt "StoppedAutopilotStatus"
+msgid "Autopilot stopped after repeated failures · {0}"
+msgstr "Autopilot stopped after repeated failures · {0}"
+
+msgctxt "UnreadableWindowContent"
+msgid "Zoom window found · Windows accessibility could not read its contents."
+msgstr "Zoom window found · Windows accessibility could not read its contents."
+
+#, csharp-format
+msgctxt "UnresolvedMatchLog"
+msgid "Unresolved match · {0}"
+msgstr "Unresolved match · {0}"
+
+msgctxt "UnsafeRenameClick"
+msgid "The visible Rename command could not be clicked safely."
+msgstr "The visible Rename command could not be clicked safely."
+
+msgctxt "UseOpenZoomDialog"
+msgid "Use open Zoom dialog"
+msgstr "Use open Zoom dialog"
+
+msgctxt "UseOpenZoomDialogHint"
+msgid "Select the contact here, open Rename for that participant in Zoom, and leave the dialog open."
+msgstr "Select the contact here, open Rename for that participant in Zoom, and leave the dialog open."
+
+msgctxt "ValidFileNameHint"
+msgid "Enter a name that can be used as a file name."
+msgstr "Enter a name that can be used as a file name."
+
+msgctxt "VerifyNewNameStep"
+msgid "verify the new name in the participant list"
+msgstr "verify the new name in the participant list"
+
+msgctxt "Warning"
+msgid "Warning"
+msgstr "Warning"
+
+msgctxt "ZoomCheck"
+msgid "Zoom check"
+msgstr "Zoom check"
+
+msgctxt "ZoomCheckActive"
+msgid "Checking Zoom"
+msgstr "Checking Zoom"
+
+msgctxt "ZoomCheckInactive"
+msgid "No Zoom check in progress"
+msgstr "No Zoom check in progress"
+
+msgctxt "ZoomLog"
+msgid "Zoom log"
+msgstr "Zoom log"
+
+msgctxt "ZoomNotRunning"
+msgid "Zoom is not running. Start a meeting and open its participant list."
+msgstr "Zoom is not running. Start a meeting and open its participant list."
+
+msgctxt "ZoomRunningWithoutWindow"
+msgid "Zoom is running, but no Zoom window is visible on this desktop. Restore the meeting window and check again."
+msgstr "Zoom is running, but no Zoom window is visible on this desktop. Restore the meeting window and check again."
+
+msgctxt "ZoomUnavailable"
+msgid "Zoom is temporarily unavailable"
+msgstr "Zoom is temporarily unavailable"
+
+msgctxt "ZoomWindowFound"
+msgid "Zoom window found"
+msgstr "Zoom window found"
+
+msgctxt "ZoomWindowNotFound"
+msgid "Zoom window not found"
+msgstr "Zoom window not found"
+
+msgctxt "ReadFullNumber"
+msgid "Read full number"
+msgstr "Read full number"
+
+msgctxt "ReadFullNumberHint"
+msgid "Open Rename for this caller in Zoom. The full number can be read when Zoom shows it in the dialog."
+msgstr "Open Rename for this caller in Zoom. The full number can be read when Zoom shows it in the dialog."
+
+msgctxt "FullNumberRead"
+msgid "Full number read. Choose a contact and confirm while the Zoom dialog is open."
+msgstr "Full number read. Choose a contact and confirm while the Zoom dialog is open."
+
+msgctxt "Help"
+msgid "Help"
+msgstr "Help"
+
+msgctxt "HelpContactsHeading"
+msgid "Profiles and contacts"
+msgstr "Profiles and contacts"
+
+msgctxt "HelpContactsText"
+msgid "Choose a profile at startup. Save the name and last four digits of each phone number. Search by name or digits."
+msgstr "Choose a profile at startup. Save the name and last four digits of each phone number. Search by name or digits."
+
+msgctxt "HelpZoomText"
+msgid "You need host or co-host permissions for this feature. Open the participant list in the Windows Zoom app. The helper matches the last three or four visible digits. Choose Rename to apply clear matches."
+msgstr "You need host or co-host permissions for this feature. Open the participant list in the Windows Zoom app. The helper matches the last three or four visible digits. Choose Rename to apply clear matches."
+
+msgctxt "HelpAutopilotText"
+msgid "Checks for new phone numbers every 10 seconds and applies clear matches automatically. The participant list or Zoom window briefly pulses blue. You can turn this off in the app menu."
+msgstr "Checks for new phone numbers every 10 seconds and applies clear matches automatically. The participant list or Zoom window briefly pulses blue. You can turn this off in the app menu."
+
+msgctxt "HelpConflictsText"
+msgid "Assign ambiguous numbers to a contact manually."
+msgstr "Assign ambiguous numbers to a contact manually."
+
+msgctxt "HelpLogText"
+msgid "Review confirmed renames and errors."
+msgstr "Review confirmed renames and errors."
+
+msgctxt "UpdateCurrent"
+msgid "Version {0} is up to date."
+msgstr "Version {0} is up to date."
+
+msgctxt "UpdateDownloading"
+msgid "Downloading and verifying version {0}…"
+msgstr "Downloading and verifying version {0}…"
+
+msgctxt "UpdateRestarting"
+msgid "Preparing to restart. Any active Zoom rename will finish first."
+msgstr "Preparing to restart. Any active Zoom rename will finish first."
+
+msgctxt "UpdateInstallFailed"
+msgid "The update could not be installed. Open Zoom Phone Helper again and retry the update."
+msgstr "The update could not be installed. Open Zoom Phone Helper again and retry the update."
+
+msgctxt "UpdateRestored"
+msgid "The new version could not start. The previous version was restored."
+msgstr "The new version could not start. The previous version was restored."
+
+msgctxt "UpdateRestartFailed"
+msgid "The new version did not finish starting. The previous executable is available at {0}."
+msgstr "The new version did not finish starting. The previous executable is available at {0}."
+
+msgctxt "PatchUpdateHint"
+msgid "Update {0} available"
+msgstr "Update {0} available"
+
+msgctxt "ImportantUpdateTitle"
+msgid "Important update available"
+msgstr "Important update available"
+
+msgctxt "ImportantUpdateMessage"
+msgid "Version {0} is available. You can install it now and restart Zoom Phone Helper."
+msgstr "Version {0} is available. You can install it now and restart Zoom Phone Helper."
+
+msgctxt "UpdateInstallRestart"
+msgid "Install and restart"
+msgstr "Install and restart"
+
+msgctxt "VersionLabel"
+msgid "Version {0}"
+msgstr "Version {0}"
+
+msgctxt "ReleaseNotesHeading"
+msgid "Release notes · {0}"
+msgstr "Release notes · {0}"
+
+msgctxt "UpdateUnavailable"
+msgid "{0}\n\n{1}\n\nDownload the Windows EXE from {2}."
+msgstr "{0}\n\n{1}\n\nDownload the Windows EXE from {2}."
+
+msgctxt "UpdateCheckFailure"
+msgid "The update check failed."
+msgstr "The update check failed."
+
+msgctxt "UpdatePreparationFailure"
+msgid "The update could not be prepared."
+msgstr "The update could not be prepared."
+
+msgctxt "UpdateTlsFailure"
+msgid "Windows could not establish a secure HTTPS connection to GitHub."
+msgstr "Windows could not establish a secure HTTPS connection to GitHub."
+
+msgctxt "UpdateHttpFailure"
+msgid "GitHub returned HTTP {0}."
+msgstr "GitHub returned HTTP {0}."
+
+msgctxt "UpdateNetworkTimeout"
+msgid "GitHub did not respond in time."
+msgstr "GitHub did not respond in time."
+
+msgctxt "UpdateNetworkFailure"
+msgid "The connection to GitHub could not be completed."
+msgstr "The connection to GitHub could not be completed."
+
+msgctxt "UpdateVerificationFailure"
+msgid "The release information or the downloaded EXE failed verification."
+msgstr "The release information or the downloaded EXE failed verification."
+
+msgctxt "UpdateProcessFailure"
+msgid "Windows could not start the updater. Error {0}."
+msgstr "Windows could not start the updater. Error {0}."
+
+msgctxt "EmbeddedReleaseNotes"
+msgid "### Update check\n\n- Fixed GitHub connections from the portable Windows executable.\n- The update dialog distinguishes connection, verification, and local file errors.\n\n### Interface\n\n- The installed version appears in the window title and in About.\n- About and important update dialogs show formatted release notes."
+msgstr "### Update check\n\n- Fixed GitHub connections from the portable Windows executable.\n- The update dialog distinguishes connection, verification, and local file errors.\n\n### Interface\n\n- The installed version appears in the window title and in About.\n- About and important update dialogs show formatted release notes."
+
+msgctxt "UpdateReleaseNotReachable"
+msgid "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."
+msgstr "GitHub could not deliver the release (HTTP 404). Automatic updates need a publicly accessible release."

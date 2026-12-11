@@ -1,0 +1,17 @@
+# Local profiles, settings, and contact exports
+profile - *
+Profil - *
+active-profile.json
+Aktives-Profil.json
+settings.json
+settings.json.*
+*.csv
+*.tsv
+*.xls
+*.xlsx
+
+# Generated Windows releases and local recovery archive
+*.exe
+*.zip
+/V1/
+/build/
